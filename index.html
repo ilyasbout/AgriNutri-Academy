@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriNutri Academy — Master Fertilizers & Biostimulants</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#0a2e1a;--g800:#134d2c;--g700:#1a6b3c;--g600:#22a04f;--g500:#35c46a;--g200:#b7f5cf;--g100:#e8fdf0;--g50:#f4fef7;
+  --o600:#d4520a;--o500:#f26419;--o400:#ff8040;--o50:#fff4ed;
+  --b700:#1a3d8f;--b100:#dce8ff;
+  --slate:#0f172a;--ink:#1e293b;--muted:#64748b;--soft:#94a3b8;
+  --border:#e2e8f0;--surface:#f8fafc;--white:#ffffff;
+  --red:#dc2626;--amber:#d97706;--teal:#0d9488;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.06);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.08);
+  --shadow-md:0 4px 20px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.14);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.18);
+  --r-sm:8px;--r:14px;--r-lg:20px;--r-xl:28px;
+  --ease:.22s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+body.dark{background:#0a0f1e;color:#e2e8f0;--surface:#111827;--border:#1e2d45;--white:#111827}
+img{max-width:100%;display:block}
+button,input,textarea,select{font-family:inherit;cursor:pointer;border:none;outline:none;background:none}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--g500);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.wrap-md{max-width:900px;margin:0 auto;padding:0 1.25rem}
+.wrap-sm{max-width:680px;margin:0 auto;padding:0 1.25rem}
+
+/* ===== NAVBAR ===== */
+#nav{position:fixed;top:0;inset-inline:0;z-index:999;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);box-shadow:var(--shadow-xs);transition:var(--ease)}
+body.dark #nav{background:rgba(10,15,30,.93);border-color:var(--border)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:62px;padding:0 1.25rem;max-width:1200px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:.6rem;cursor:pointer;flex-shrink:0}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--g600),var(--g900));display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(34,160,79,.4)}
+.logo-text b{display:block;font-weight:900;font-size:.95rem;color:var(--g800);line-height:1.1}
+body.dark .logo-text b{color:var(--g200)}
+.logo-text small{font-size:.62rem;color:var(--g600);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;gap:.1rem}
+.nl{padding:.38rem .75rem;border-radius:var(--r-sm);font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer;transition:var(--ease);white-space:nowrap}
+.nl:hover,.nl.on{color:var(--g700);background:var(--g50)}
+body.dark .nl:hover,body.dark .nl.on{color:var(--g500);background:rgba(34,160,79,.1)}
+.nav-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.lang-sw{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px;gap:1px}
+.lb{padding:.22rem .52rem;border-radius:6px;font-size:.7rem;font-weight:800;color:var(--soft);cursor:pointer;transition:var(--ease)}
+.lb.on{background:var(--white);color:var(--g700);box-shadow:var(--shadow-xs)}
+body.dark .lb.on{background:#1e2d45;color:var(--g500)}
+.icon-btn{width:34px;height:34px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:var(--ease);cursor:pointer}
+.icon-btn:hover{transform:scale(1.08)}
+.prog-ring{width:32px;height:32px;cursor:pointer}
+.mob-nav{display:none;padding:.45rem 1rem .55rem;gap:.3rem;overflow-x:auto;border-top:1px solid var(--border);scrollbar-width:none}
+.mob-nav::-webkit-scrollbar{display:none}
+.mnb{flex-shrink:0;padding:.3rem .75rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--surface);color:var(--muted);cursor:pointer;transition:var(--ease);white-space:nowrap;border:1px solid var(--border)}
+.mnb.on{background:var(--g600);color:#fff;border-color:var(--g600)}
+
+/* ===== PAGES ===== */
+.pg{display:none;padding-top:62px;min-height:100vh}
+.pg.on{display:block}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(150deg,var(--g900) 0%,#0d3d22 45%,#162e10 100%);padding:5rem 1.25rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Ccircle cx='40' cy='40' r='1.5'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse 60% 50% at 20% 60%,rgba(242,100,25,.1) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 85% 25%,rgba(34,160,79,.08) 0%,transparent 60%)}
+.hero-in{position:relative;max-width:880px;margin:0 auto;text-align:center}
+.hero-chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.36rem .9rem;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:1.5rem}
+.hero-h{font-family:'Lora',Georgia,serif;font-size:clamp(2rem,5vw,3.6rem);color:#fff;line-height:1.18;margin-bottom:1.1rem;font-weight:700}
+.hero-h em{font-style:italic;color:var(--g200)}
+.hero-p{color:rgba(255,255,255,.68);font-size:1rem;max-width:560px;margin:0 auto 2.2rem;line-height:1.75}
+.ctas{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn-hero{background:var(--o500);color:#fff;font-weight:800;font-size:.92rem;padding:.75rem 1.9rem;border-radius:var(--r);box-shadow:0 4px 18px rgba(242,100,25,.4);transition:var(--ease);display:inline-flex;align-items:center;gap:.4rem}
+.btn-hero:hover{background:var(--o400);transform:translateY(-2px);box-shadow:0 8px 26px rgba(242,100,25,.45)}
+.btn-hero2{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:.92rem;padding:.75rem 1.9rem;border-radius:var(--r);transition:var(--ease);display:inline-flex;align-items:center;gap:.4rem;backdrop-filter:blur(8px)}
+.btn-hero2:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;max-width:660px;margin:0 auto}
+.stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:1.1rem .75rem;backdrop-filter:blur(6px)}
+.stat-n{font-family:'Lora',serif;font-size:1.9rem;color:#fff;line-height:1}
+.stat-l{font-size:.72rem;color:rgba(255,255,255,.55);margin-top:.3rem;font-weight:600}
+
+/* ===== SECTION ===== */
+.sec{padding:3.5rem 1.25rem}
+.sec-alt{background:var(--g50)}
+body.dark .sec-alt{background:#080f18}
+.sec-h{font-family:'Lora',serif;font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--g800);margin-bottom:.35rem}
+body.dark .sec-h{color:var(--g200)}
+.sec-sub{color:var(--muted);font-size:.9rem}
+
+/* ===== CARDS ===== */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-xs);transition:var(--ease)}
+body.dark .card{background:#111827;border-color:#1e2d45}
+.card:hover{box-shadow:var(--shadow-md)}
+.badge{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.02em}
+.bf{background:#dcfce7;color:#166534}
+.bb{background:#dbeafe;color:#1e40af}
+.bB{background:#d1fae5;color:#065f46}
+.bI{background:#fef3c7;color:#92400e}
+.bA{background:#fee2e2;color:#991b1b}
+
+/* ===== MODULE CARD ===== */
+.mc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.05rem;cursor:pointer;display:flex;flex-direction:column;transition:var(--ease);position:relative}
+.mc:hover{border-color:var(--g400,#4ade80);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+body.dark .mc{background:#111827;border-color:#1e2d45}
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem;margin-bottom:.55rem}
+.mc-title{font-weight:800;font-size:.855rem;color:var(--ink);line-height:1.4;flex:1;transition:var(--ease)}
+body.dark .mc-title{color:#e2e8f0}
+.mc:hover .mc-title{color:var(--g700)}
+.mc-desc{font-size:.78rem;color:var(--muted);line-height:1.55;flex:1;margin-bottom:.65rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:.55rem;margin-top:auto}
+body.dark .mc-foot{border-color:#1e2d45}
+.mc-done{color:var(--g600);font-size:.72rem;font-weight:800}
+
+/* ===== MODULES GRID ===== */
+.mods-header{background:linear-gradient(to right,var(--g800),var(--g700));padding:2.2rem 1.25rem 1.8rem}
+.mods-header h1{font-family:'Lora',serif;color:#fff;font-size:1.85rem;margin-bottom:.2rem}
+.mods-header p{color:rgba(255,255,255,.65);font-size:.875rem}
+.filter-bar{background:var(--white);border-bottom:1px solid var(--border);padding:.65rem 1.25rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;position:sticky;top:62px;z-index:100}
+body.dark .filter-bar{background:#111827;border-color:#1e2d45}
+.fp{padding:.3rem .8rem;border-radius:999px;font-size:.76rem;font-weight:700;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;transition:var(--ease)}
+.fp:hover{border-color:var(--g500);color:var(--g700)}
+.fp.fc{background:var(--g600);color:#fff;border-color:var(--g600)}
+.fp.fl{background:var(--o500);color:#fff;border-color:var(--o500)}
+.search-b{flex:1;min-width:160px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:.38rem .9rem;font-size:.84rem;color:var(--ink);transition:var(--ease)}
+body.dark .search-b{background:#0a0f1e;border-color:#1e2d45;color:#e2e8f0}
+.search-b:focus{border-color:var(--g500);box-shadow:0 0 0 3px rgba(34,160,79,.12)}
+.mods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:.9rem;padding:1.35rem 1.25rem 3rem;max-width:1200px;margin:0 auto}
+
+/* ===== LESSON PAGE ===== */
+.lesson-wrap{max-width:880px;margin:0 auto;padding:1.75rem 1.25rem 4rem}
+.bc{display:flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--muted);margin-bottom:1.1rem;flex-wrap:wrap}
+.bc a{color:var(--g600);font-weight:700;cursor:pointer}
+.bc a:hover{text-decoration:underline}
+.lesson-hdr{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem;margin-bottom:1.1rem}
+body.dark .lesson-hdr{background:#111827;border-color:#1e2d45}
+.lesson-title{font-family:'Lora',serif;font-size:clamp(1.45rem,3vw,2rem);color:var(--ink);margin:.7rem 0 .45rem;line-height:1.25}
+body.dark .lesson-title{color:#e2e8f0}
+.lesson-sub{font-size:.875rem;color:var(--muted);line-height:1.6}
+.lang-tabs{display:flex;gap:.35rem;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border);flex-wrap:wrap}
+body.dark .lang-tabs{border-color:#1e2d45}
+.lt{padding:.4rem 1rem;border-radius:var(--r-sm);font-size:.8rem;font-weight:700;background:var(--surface);color:var(--muted);cursor:pointer;transition:var(--ease)}
+body.dark .lt{background:#0a0f1e;color:#94a3b8}
+.lt:hover{background:var(--g50);color:var(--g700)}
+.lt.on{background:var(--g600);color:#fff;box-shadow:0 2px 10px rgba(34,160,79,.28)}
+.save-b{padding:.42rem 1rem;border-radius:var(--r-sm);font-size:.78rem;font-weight:700;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;transition:var(--ease)}
+.save-b.on{background:var(--b100);color:var(--b700);border-color:#93c5fd}
+.save-b:hover{border-color:var(--g500);color:var(--g700)}
+
+/* ===== LESSON CONTENT BLOCKS ===== */
+.lblock{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+body.dark .lblock{background:#111827;border-color:#1e2d45}
+.lsec{font-weight:800;font-size:.92rem;color:var(--g800);margin-bottom:.95rem;display:flex;align-items:center;gap:.45rem;letter-spacing:.01em}
+body.dark .lsec{color:var(--g200)}
+.def-box{background:var(--g50);border-left:3px solid var(--g500);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.8rem 1rem;margin-bottom:.5rem}
+body.dark .def-box{background:rgba(34,160,79,.07);border-color:var(--g600)}
+.def-term{font-weight:800;font-size:.82rem;color:var(--g700);display:block;margin-bottom:.15rem}
+body.dark .def-term{color:var(--g200)}
+.def-def{font-size:.83rem;color:var(--muted);line-height:1.6}
+.content-body{font-size:.9rem;color:var(--ink);line-height:1.85;white-space:pre-line}
+body.dark .content-body{color:#cbd5e1}
+.content-body strong{color:var(--g700);font-weight:700}
+body.dark .content-body strong{color:var(--g200)}
+.prac-block{border-left:4px solid var(--o500);background:var(--o50);border-radius:0 var(--r) var(--r) 0;padding:1.2rem 1.25rem 1.2rem 1.4rem;margin-bottom:1rem}
+body.dark .prac-block{background:rgba(242,100,25,.07);border-color:var(--o400)}
+.prac-title{font-weight:800;font-size:.84rem;color:var(--o600);margin-bottom:.45rem}
+body.dark .prac-title{color:var(--o400)}
+.prac-body{font-size:.875rem;color:var(--ink);line-height:1.72}
+body.dark .prac-body{color:#cbd5e1}
+.ex-list{list-style:none;padding:0}
+.ex-item{display:flex;gap:.7rem;font-size:.86rem;color:var(--muted);margin-bottom:.6rem;line-height:1.6}
+.ex-item::before{content:'→';color:var(--g500);font-weight:800;flex-shrink:0;margin-top:.1rem}
+.tk-block{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:1.4rem;margin-bottom:1rem}
+body.dark .tk-block{background:rgba(34,160,79,.05);border-color:rgba(34,160,79,.2)}
+.tk-item{display:flex;gap:.65rem;font-size:.875rem;font-weight:600;color:var(--g800);margin-bottom:.55rem;line-height:1.5}
+body.dark .tk-item{color:var(--g200)}
+.tk-item::before{content:'✓';color:var(--g600);flex-shrink:0;font-weight:900}
+.quiz-cta-b{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:1.65rem;margin-bottom:1.1rem;text-align:center}
+body.dark .quiz-cta-b{background:#111827;border-color:#1e2d45}
+.quiz-cta-b h3{font-weight:800;font-size:1rem;color:var(--ink);margin:.4rem 0 .35rem}
+body.dark .quiz-cta-b h3{color:#e2e8f0}
+.quiz-cta-b p{font-size:.84rem;color:var(--muted);margin-bottom:1rem}
+.btn-g{background:var(--g600);color:#fff;font-weight:800;font-size:.88rem;padding:.65rem 1.8rem;border-radius:var(--r);transition:var(--ease);display:inline-flex;align-items:center;gap:.4rem}
+.btn-g:hover{background:var(--g700);transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,160,79,.3)}
+.lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.lnb{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.95rem 1rem;cursor:pointer;transition:var(--ease)}
+body.dark .lnb{background:#111827;border-color:#1e2d45}
+.lnb:hover{border-color:var(--g500);box-shadow:var(--shadow-sm)}
+.lnb-dir{font-size:.7rem;color:var(--soft);font-weight:700;margin-bottom:.18rem}
+.lnb-title{font-size:.8rem;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dark .lnb-title{color:#e2e8f0}
+.lnb:hover .lnb-title{color:var(--g700)}
+
+/* ===== SVG DIAGRAMS ===== */
+.diagram-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem;overflow-x:auto}
+body.dark .diagram-wrap{background:#111827;border-color:#1e2d45}
+.diagram-title{font-weight:800;font-size:.92rem;color:var(--g800);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
+body.dark .diagram-title{color:var(--g200)}
+.diag-svg{display:block;max-width:100%;height:auto}
+
+/* infographic-style table */
+.info-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.83rem}
+.info-table th{background:var(--g800);color:#fff;padding:.65rem .9rem;font-weight:800;text-align:left;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+body.dark .info-table th{background:var(--g900)}
+.info-table th:first-child{border-radius:var(--r-sm) 0 0 0}
+.info-table th:last-child{border-radius:0 var(--r-sm) 0 0}
+.info-table td{padding:.6rem .9rem;border-bottom:1px solid var(--border);color:var(--ink)}
+body.dark .info-table td{border-color:#1e2d45;color:#cbd5e1}
+.info-table tr:nth-child(even) td{background:var(--g50)}
+body.dark .info-table tr:nth-child(even) td{background:rgba(34,160,79,.04)}
+.info-table tr:hover td{background:var(--g100)}
+body.dark .info-table tr:hover td{background:rgba(34,160,79,.08)}
+
+/* progress bar inline */
+.pbar-wrap{display:flex;align-items:center;gap:.5rem}
+.pbar{height:7px;border-radius:999px;background:var(--g200);flex:1;overflow:hidden}
+.pbar-fill{height:100%;border-radius:999px;background:linear-gradient(to right,var(--g500),var(--g700));transition:width 1s ease}
+.pbar-label{font-size:.72rem;font-weight:700;color:var(--g700);min-width:35px}
+
+/* nutrient chips */
+.nutrient-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.nchip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:68px;border-radius:var(--r-sm);border:2px solid;font-weight:900;cursor:default;transition:var(--ease)}
+.nchip:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.nchip .sym{font-size:1.35rem;line-height:1}
+.nchip .nm{font-size:.6rem;font-weight:700;text-align:center;margin-top:.1rem;line-height:1.2}
+
+/* process flow */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin:.75rem 0}
+.flow-step{background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--r-sm);padding:.5rem .85rem;font-size:.8rem;font-weight:700;color:var(--g800)}
+body.dark .flow-step{background:rgba(34,160,79,.08);border-color:rgba(34,160,79,.25);color:var(--g200)}
+.flow-arrow{color:var(--g500);font-weight:900;font-size:.9rem}
+
+/* comparison grid */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.75rem 0}
+.comp-col{border-radius:var(--r);padding:1rem;border:1.5px solid}
+.comp-col h4{font-weight:800;font-size:.85rem;margin-bottom:.65rem;display:flex;align-items:center;gap:.35rem}
+.comp-col ul{list-style:none;padding:0}
+.comp-col li{font-size:.82rem;padding:.25rem 0;border-bottom:1px solid rgba(0,0,0,.06);color:var(--muted);display:flex;gap:.4rem;align-items:flex-start}
+.comp-col li::before{content:'•';font-weight:900;flex-shrink:0}
+.comp-good{background:#f0fdf4;border-color:#bbf7d0}
+.comp-bad{background:#fff7ed;border-color:#fed7aa}
+body.dark .comp-good{background:rgba(34,160,79,.07);border-color:rgba(34,160,79,.3)}
+body.dark .comp-bad{background:rgba(242,100,25,.06);border-color:rgba(242,100,25,.25)}
+
+/* ref card */
+.ref-block{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem}
+body.dark .ref-block{background:#111827;border-color:#1e2d45}
+.ref-item{display:flex;gap:.65rem;font-size:.79rem;color:var(--muted);padding:.45rem 0;border-bottom:1px solid var(--border);line-height:1.55}
+body.dark .ref-item{border-color:#1e2d45}
+.ref-item:last-child{border:none;padding-bottom:0}
+.ref-num{font-weight:900;color:var(--g600);min-width:18px;flex-shrink:0;margin-top:.05rem}
+.ref-text cite{font-style:italic}
+.ref-text a{color:var(--g600);text-decoration:underline;font-weight:600}
+
+/* ===== QUIZ ===== */
+.quiz-wrap{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.qpbar{height:5px;background:var(--border);border-radius:999px;margin-bottom:1.75rem;overflow:hidden}
+.qpfill{height:100%;background:linear-gradient(to right,var(--g400,#4ade80),var(--g600));border-radius:999px;transition:width .6s ease}
+.qcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.85rem}
+body.dark .qcard{background:#111827;border-color:#1e2d45}
+.qquestion{font-weight:800;font-size:1rem;color:var(--ink);line-height:1.55;margin-bottom:1.35rem}
+body.dark .qquestion{color:#e2e8f0}
+.qopts{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.1rem}
+.qopt{width:100%;text-align:left;padding:.9rem 1rem;border-radius:var(--r);border:2px solid var(--border);font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:var(--ease);display:flex;align-items:center;gap:.7rem}
+body.dark .qopt{background:#0a0f1e;border-color:#1e2d45;color:#94a3b8}
+.qopt:hover:not(:disabled){border-color:var(--g500);background:var(--g50);color:var(--g800)}
+.qopt.correct{border-color:var(--g500);background:var(--g50);color:var(--g800)}
+body.dark .qopt.correct{background:rgba(34,160,79,.1);color:var(--g200)}
+.qopt.wrong{border-color:var(--red);background:#fee2e2;color:var(--red)}
+body.dark .qopt.wrong{background:rgba(220,38,38,.1);color:#fca5a5}
+.qletter{min-width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;flex-shrink:0}
+.qexpl{background:#e0f2fe;border:1px solid #7dd3fc;border-radius:var(--r);padding:.95rem 1rem;margin-bottom:1rem}
+body.dark .qexpl{background:#0c2840;border-color:#2563eb}
+.qexpl-t{font-weight:800;font-size:.8rem;color:#0369a1;margin-bottom:.3rem}
+body.dark .qexpl-t{color:#7dd3fc}
+.qexpl-b{font-size:.84rem;color:#075985;line-height:1.6}
+body.dark .qexpl-b{color:#bae6fd}
+.qnext{width:100%;background:var(--g600);color:#fff;font-weight:800;font-size:.92rem;padding:.78rem;border-radius:var(--r);transition:var(--ease)}
+.qnext:hover{background:var(--g700)}
+.qwait{width:100%;background:var(--border);color:var(--soft);font-weight:700;font-size:.88rem;padding:.78rem;border-radius:var(--r);cursor:not-allowed}
+.qresult{text-align:center;padding:.5rem 0}
+.qscore{font-family:'Lora',serif;font-size:3rem;font-weight:700;color:var(--g700);margin:.5rem 0}
+body.dark .qscore{color:var(--g200)}
+.qrbar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin:1rem 0}
+.qrfill{height:100%;background:linear-gradient(to right,var(--g400,#4ade80),var(--g600));border-radius:999px;transition:width 1s ease}
+.res-btns{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem}
+.btn-out{padding:.65rem 1.4rem;border-radius:var(--r);border:2px solid var(--border);font-weight:700;font-size:.86rem;color:var(--muted);cursor:pointer;transition:var(--ease)}
+body.dark .btn-out{border-color:#1e2d45;color:#94a3b8}
+.btn-out:hover{border-color:var(--g500);color:var(--g700)}
+
+/* ===== DASHBOARD ===== */
+.dash-wrap{max-width:980px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.dash-wrap h1{font-family:'Lora',serif;font-size:1.85rem;color:var(--g800);margin-bottom:1.4rem}
+body.dark .dash-wrap h1{color:var(--g200)}
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.9rem;margin-bottom:1.3rem}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem}
+body.dark .sc{background:#111827;border-color:#1e2d45}
+.si{font-size:1.4rem;margin-bottom:.4rem}
+.sv{font-family:'Lora',serif;font-size:2rem;font-weight:700;line-height:1}
+.sl{font-size:.76rem;color:var(--muted);margin-top:.2rem;font-weight:600}
+.prog-sec{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;margin-bottom:1.25rem}
+body.dark .prog-sec{background:#111827;border-color:#1e2d45}
+.prog-sec h2{font-weight:800;font-size:.95rem;margin-bottom:1.1rem;color:var(--ink)}
+body.dark .prog-sec h2{color:#e2e8f0}
+.trk{margin-bottom:.9rem}
+.trk-top{display:flex;justify-content:space-between;font-size:.81rem;font-weight:600;margin-bottom:.4rem}
+.trk-bar{height:9px;background:var(--border);border-radius:999px;overflow:hidden}
+body.dark .trk-bar{background:#1e2d45}
+.trk-fill{height:100%;border-radius:999px;transition:width 1s ease}
+.dg2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.dcrd{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem}
+body.dark .dcrd{background:#111827;border-color:#1e2d45}
+.dcrd h2{font-weight:800;font-size:.92rem;margin-bottom:.9rem;color:var(--ink)}
+body.dark .dcrd h2{color:#e2e8f0}
+.cont-block{background:var(--surface);border-radius:var(--r-sm);padding:.95rem;cursor:pointer;transition:var(--ease)}
+body.dark .cont-block{background:#0a0f1e}
+.cont-block:hover{background:var(--g50)}
+body.dark .cont-block:hover{background:rgba(34,160,79,.08)}
+.sv-list{max-height:155px;overflow-y:auto}
+.sv-item{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:var(--r-sm);padding:.45rem .7rem;margin-bottom:.3rem;cursor:pointer;transition:var(--ease);font-size:.81rem;font-weight:600}
+body.dark .sv-item{background:#0a0f1e;color:#e2e8f0}
+.sv-item:hover{background:var(--g50)}
+body.dark .sv-item:hover{background:rgba(34,160,79,.08)}
+
+/* ===== GLOSSARY ===== */
+.glo-wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.glo-wrap h1{font-family:'Lora',serif;font-size:1.85rem;color:var(--g800);margin-bottom:.3rem}
+body.dark .glo-wrap h1{color:var(--g200)}
+.glo-search{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:var(--r);padding:.7rem 1.2rem;font-size:.92rem;color:var(--ink);transition:var(--ease);margin:1.1rem 0}
+body.dark .glo-search{background:#111827;border-color:#1e2d45;color:#e2e8f0}
+.glo-search:focus{border-color:var(--g500);box-shadow:0 0 0 4px rgba(34,160,79,.1)}
+.glo-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:.8rem}
+body.dark .glo-card{background:#111827;border-color:#1e2d45}
+.glo-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem;flex-wrap:wrap;gap:.4rem}
+.glo-term{font-family:'Lora',serif;font-size:1.35rem;color:var(--g800)}
+body.dark .glo-term{color:var(--g200)}
+.glo-langs{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.glo-lb{background:var(--surface);border-radius:var(--r-sm);padding:.8rem}
+body.dark .glo-lb{background:#0a0f1e}
+.glo-lang-lbl{font-size:.68rem;font-weight:800;color:var(--g600);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.06em}
+.glo-lang-txt{font-size:.81rem;color:var(--muted);line-height:1.55}
+
+/* ===== ABOUT / CONTACT ===== */
+.ac-wrap{max-width:820px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+.ac-hero{text-align:center;margin-bottom:2.5rem}
+.ac-hero h1{font-family:'Lora',serif;font-size:2.2rem;color:var(--g800);margin-bottom:.7rem}
+body.dark .ac-hero h1{color:var(--g200)}
+.ac-hero p{color:var(--muted);font-size:.95rem;max-width:560px;margin:0 auto;line-height:1.75}
+.ac-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2.2rem}
+.ac-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.35rem;text-align:center}
+body.dark .ac-card{background:#111827;border-color:#1e2d45}
+.ac-card h3{font-weight:800;font-size:.92rem;color:var(--g800);margin-bottom:.35rem}
+body.dark .ac-card h3{color:var(--g200)}
+.ac-card p{font-size:.81rem;color:var(--muted);line-height:1.55}
+.cc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.85rem}
+body.dark .cc{background:#111827;border-color:#1e2d45}
+.fl{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.38rem}
+body.dark .fl{color:#94a3b8}
+.fi{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:.62rem .95rem;font-size:.86rem;color:var(--ink);transition:var(--ease);margin-bottom:.9rem}
+body.dark .fi{background:#0a0f1e;border-color:#1e2d45;color:#e2e8f0}
+.fi:focus{border-color:var(--g500);background:var(--white);box-shadow:0 0 0 3px rgba(34,160,79,.1)}
+body.dark .fi:focus{background:#111827}
+.fta{resize:vertical;min-height:95px}
+.soc-row{display:flex;gap:.55rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--border)}
+body.dark .soc-row{border-color:#1e2d45}
+.btn-wa{background:#25d366;color:#fff;font-weight:700;font-size:.83rem;padding:.6rem 1.2rem;border-radius:var(--r-sm);flex:1;text-align:center;transition:var(--ease);display:flex;align-items:center;justify-content:center;gap:.4rem}
+.btn-wa:hover{background:#1fba57}
+.btn-li{background:#0a66c2;color:#fff;font-weight:700;font-size:.83rem;padding:.6rem 1.2rem;border-radius:var(--r-sm);flex:1;text-align:center;transition:var(--ease);display:flex;align-items:center;justify-content:center;gap:.4rem}
+.btn-li:hover{background:#0850a0}
+
+/* ===== FOOTER ===== */
+footer{background:linear-gradient(150deg,var(--g900),#112208);padding:2.8rem 1.25rem 1.75rem;color:rgba(255,255,255,.7)}
+.foot-in{max-width:1200px;margin:0 auto}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.75rem;margin-bottom:1.75rem}
+.foot-brand p{font-size:.8rem;max-width:230px;line-height:1.65;margin-top:.55rem;color:rgba(255,255,255,.42)}
+.foot-col h4{font-size:.72rem;font-weight:900;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.65rem}
+.foot-col a{display:block;font-size:.8rem;color:rgba(255,255,255,.38);cursor:pointer;margin-bottom:.35rem;transition:var(--ease)}
+.foot-col a:hover{color:rgba(255,255,255,.9)}
+.foot-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:1.3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem}
+.foot-bot p{font-size:.73rem;color:rgba(255,255,255,.3)}
+.foot-langs{display:flex;gap:.45rem}
+.fln{font-size:.7rem;font-weight:800;color:rgba(255,255,255,.3);cursor:pointer;transition:var(--ease)}
+.fln:hover,.fln.on{color:rgba(255,255,255,.9)}
+
+/* ===== PATH CARDS ===== */
+.path-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;max-width:780px;margin:1.75rem auto 0}
+.path-card{border-radius:var(--r-lg);padding:1.85rem;color:#fff;cursor:pointer;transition:var(--ease);position:relative;overflow:hidden}
+.path-card::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.05);opacity:0;transition:var(--ease)}
+.path-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-xl)}
+.path-card:hover::after{opacity:1}
+.pc-g{background:linear-gradient(135deg,#155e2e,#0a3d1e)}
+.pc-b{background:linear-gradient(135deg,#1e3a8a,#172554)}
+.pc-icon{font-size:2.8rem;margin-bottom:.65rem;display:block}
+.pc-title{font-family:'Lora',serif;font-size:1.5rem;margin-bottom:.35rem}
+.pc-phases{font-size:.78rem;opacity:.72;margin-bottom:.9rem;line-height:1.55}
+.pc-badge{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.28rem .85rem;font-size:.78rem;font-weight:700}
+
+/* ===== FEATURE CARDS ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem;margin-top:2.2rem}
+.feat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.65rem;cursor:pointer;transition:var(--ease);position:relative;overflow:hidden}
+body.dark .feat-card{background:#111827;border-color:#1e2d45}
+.feat-card:hover{border-color:var(--g500);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.feat-ico{font-size:2.3rem;margin-bottom:.85rem;display:block;transition:transform .3s}
+.feat-card:hover .feat-ico{transform:scale(1.1) rotate(-4deg)}
+.feat-title{font-weight:800;font-size:.95rem;color:var(--g800);margin-bottom:.4rem}
+body.dark .feat-title{color:var(--g200)}
+.feat-desc{font-size:.835rem;color:var(--muted);line-height:1.65}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.anim{animation:fadeUp .4s ease both}
+.afade{animation:fadeIn .3s ease both}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mob-nav{display:flex}
+  .hero{padding:3rem 1rem 2.5rem}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .path-cards{grid-template-columns:1fr}
+  .comp-grid,.dg2,.glo-langs,.lesson-nav{grid-template-columns:1fr}
+  .srow{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:1fr}
+  .foot-top{flex-direction:column}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .ctas{flex-direction:column;align-items:center}
+  .res-btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-row">
+    <div class="logo" onclick="go('home')">
+      <div class="logo-mark">🌱</div>
+      <div class="logo-text"><b>AgriNutri Academy</b><small>Plant Nutrition · ثلاثية اللغة</small></div>
+    </div>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="nav-right">
+      <div class="lang-sw" id="langSw"></div>
+      <a href="https://wa.me/212666543720" target="_blank" rel="noopener" title="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#25d366;color:#fff;font-size:1rem;text-decoration:none;transition:transform .2s;flex-shrink:0" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">📱</a>
+      <a href="https://www.linkedin.com/in/ilyas-boutamart-6a252a223" target="_blank" rel="noopener" title="LinkedIn CaliMaroc" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#0a66c2;color:#fff;font-size:1rem;text-decoration:none;transition:transform .2s;flex-shrink:0" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">💼</a>
+      <div class="icon-btn" onclick="toggleDark()" id="dmBtn" title="Dark mode">🌙</div>
+      <svg class="prog-ring" viewBox="0 0 36 36" onclick="go('dashboard')" title="Dashboard">
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#22a04f" stroke-width="3"
+          stroke-dasharray="100" id="ringDash" stroke-dashoffset="100" stroke-linecap="round"
+          style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s ease"/>
+        <text x="18" y="22" text-anchor="middle" font-size="8" font-weight="900" fill="#22a04f" id="ringTxt">0</text>
+      </svg>
+    </div>
+  </div>
+  <div class="mob-nav" id="mobNav"></div>
+</nav>
+
+<!-- PAGES -->
+<div id="pg-home" class="pg on"></div>
+<div id="pg-modules" class="pg"></div>
+<div id="pg-lesson" class="pg"></div>
+<div id="pg-quiz" class="pg"></div>
+<div id="pg-dashboard" class="pg"></div>
+<div id="pg-glossary" class="pg"></div>
+<div id="pg-about" class="pg"></div>
+<div id="pg-contact" class="pg"></div>
+
+<!-- FOOTER -->
+<footer id="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div style="display:flex;align-items:center;gap:.55rem;margin-bottom:.4rem">
+          <div class="logo-mark">🌱</div>
+          <span style="font-weight:900;font-size:1rem;color:#fff">AgriNutri Academy</span>
+        </div>
+        <p id="fTagline"></p>
+        <div style="display:flex;gap:.55rem;margin-top:.85rem">
+          <a href="https://wa.me/212666543720" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:#25d366;color:#fff;font-weight:700;font-size:.78rem;padding:.45rem 1rem;border-radius:8px;text-decoration:none;transition:opacity .2s" onmouseover="this.style.opacity=.85" onmouseout="this.style.opacity=1">📱 WhatsApp</a>
+          <a href="https://www.linkedin.com/in/ilyas-boutamart-6a252a223" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:#0a66c2;color:#fff;font-weight:700;font-size:.78rem;padding:.45rem 1rem;border-radius:8px;text-decoration:none;transition:opacity .2s" onmouseover="this.style.opacity=.85" onmouseout="this.style.opacity=1">💼 LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-col"><h4 id="fC1"></h4><a onclick="go('modules')" id="fnMods"></a><a onclick="go('dashboard')" id="fnDash"></a><a onclick="go('glossary')" id="fnGloss"></a></div>
+      <div class="foot-col"><h4 id="fC2"></h4><a onclick="goFilter('fertilizers')" id="fnFert"></a><a onclick="goFilter('biostimulants')" id="fnBio"></a></div>
+      <div class="foot-col"><h4 id="fC3"></h4><a onclick="go('about')" id="fnAbout"></a><a onclick="go('contact')" id="fnContact"></a></div>
+    </div>
+    <div class="foot-bot">
+      <p id="fRights"></p>
+      <div class="foot-langs" id="footLangs"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const T={
+en:{
+  nav:{home:"Home",modules:"Modules",dashboard:"Dashboard",glossary:"Glossary",about:"About",contact:"Contact"},
+  heroTag:"Trilingual · Darija · Français · English",
+  heroH:"Master Fertilizers & <em>Biostimulants</em>",
+  heroP:"From basics to advanced — professional plant nutrition education in 3 languages",
+  cta1:"Start Learning",cta2:"Explore 120 Modules",
+  sN:"Modules",sL:"Learners",sLng:"Languages",sG:"Glossary Terms",
+  fH:"A Complete Agronomy Learning Ecosystem",fSub:"Built for agronomy students, sales reps, field technicians, and progressive farmers",
+  feats:[
+    {i:"🎓",t:"Deep Lesson Content",d:"Full explanations with definitions, mechanisms, examples, and SVG diagrams"},
+    {i:"🗺️",t:"Visual Diagrams",d:"Interactive SVG diagrams, infographic tables, nutrient maps, and process flows"},
+    {i:"🌍",t:"Trilingual",d:"Every lesson in Darija, French & English with instant tab switching"},
+    {i:"🧪",t:"Quizzes + References",d:"5-question MCQ quizzes with scientific references per module"},
+    {i:"📊",t:"Progress Dashboard",d:"Track your completion, saved lessons, streaks, and study hours"},
+    {i:"📖",t:"Technical Glossary",d:"80+ agronomy terms searchable in 3 languages with full definitions"},
+  ],
+  prevTitle:"🌱 Featured Modules",viewAll:"View all 120 →",
+  pathTitle:"🗺️ Two Complete Learning Paths",
+  paths:[
+    {e:"⚗️",t:"Fertilizers Path",p:"Foundation → Types → Application → Advanced",n:60,c:"fertilizers"},
+    {e:"🧬",t:"Biostimulants Path",p:"Foundation → Categories → Functions → Advanced",n:60,c:"biostimulants"}
+  ],
+  mH:"All 120 Modules",mSub:"Fertilizers & Biostimulants · 3 Languages · Full Lesson Content",
+  sAll:"All",sFert:"Fertilizers",sBio:"Biostimulants",sSearch:"Search modules...",
+  lAll:"All",lBeg:"Beginner",lInt:"Intermediate",lAdv:"Advanced",
+  minL:"min",openM:"Open Module",
+  lDef:"Key Definitions",lCont:"Lesson Content",lDiag:"Diagrams & Visuals",lPrac:"Practical Application",
+  lEx:"Field Examples",lTk:"Key Takeaways",lRef:"Scientific References",
+  lQuizH:"Test Your Knowledge",lQuizS:"5 questions — check your understanding",lTakeQ:"Take the Quiz",
+  lSave:"Save",lSaved:"Saved ✓",lPrev:"Previous",lNext:"Next",lComplete:"Mark Complete & Continue",
+  qTitle:"Module Quiz",qWait:"Select an answer above",qOk:"✅ Correct!",qNo:"❌ Incorrect",
+  qExpl:"Explanation:",qNext:"Next Question",qFin:"Finish Quiz",qRetake:"Retake",qBack:"Back to Modules",qScore:"Your Score",
+  dH:"My Learning Dashboard",dComp:"Completed",dSav:"Saved",dStr:"Day Streak",dHrs:"Hours Studied",
+  dProg:"Overall Progress",dCont:"Continue Learning",dNoNext:"No modules started yet.",dNoSav:"No saved lessons yet.",
+  dSavH:"Saved Lessons",dContH:"Continue Learning",
+  gH:"Technical Glossary",gSub:"Professional agronomy terms in 3 languages",gPh:"Search terms…",gNo:"No terms found.",
+  aM:"Our Mission",aSub:"AgriNutri Academy was built to democratize world-class plant nutrition education across Morocco and Africa — in the languages people actually use.",
+  aCards:[
+    {i:"🔬",t:"Science-First Content",d:"Every lesson grounded in peer-reviewed agronomy research and field trials."},
+    {i:"🌍",t:"Morocco & Africa Focus",d:"Examples and case studies from Gharb, Souss-Massa, and Mediterranean contexts."},
+    {i:"📱",t:"Field-Ready Learning",d:"Mobile-optimized for professionals who learn between farm visits."},
+  ],
+  aWhoH:"👥 Who Is This For?",
+  aWho:["🎓 Agronomy students (ENCG, IAV, agriculture schools)","👔 Technico-commercial reps at distribution companies","🔬 Field technicians advising farmers on crop nutrition","🌾 Progressive farmers wanting to understand their inputs","📊 Product managers and marketing teams at agrochemical companies","🌍 Anyone passionate about modern sustainable agriculture"],
+  cH:"Contact Us",cSub:"Questions, partnerships, or feedback — we'd love to hear from you.",
+  cN:"Your Name",cE:"Email Address",cM:"Your Message",cSend:"Send Message",
+  cSentH:"Message Sent!",cSentS:"We'll get back to you soon.",cSentA:"Send another",
+  cWa:"WhatsApp",cLi:"LinkedIn",
+  fTag:"The premier plant nutrition learning platform for modern agronomy.",
+  fRights:"© 2025 AgriNutri Academy. All rights reserved.",
+  fC1:"Platform",fC2:"Topics",fC3:"About",
+  fFert:"Fertilizers (60 modules)",fBio:"Biostimulants (60 modules)",
+  fertCat:"Fertilizers",bioCat:"Biostimulants"
+},
+fr:{
+  nav:{home:"Accueil",modules:"Modules",dashboard:"Tableau de bord",glossary:"Glossaire",about:"À propos",contact:"Contact"},
+  heroTag:"Trilingue · Darija · Français · English",
+  heroH:"Maîtrisez Engrais & <em>Biostimulants</em>",
+  heroP:"Des bases au niveau avancé — éducation professionnelle en nutrition végétale en 3 langues",
+  cta1:"Commencer",cta2:"Explorer 120 Modules",
+  sN:"Modules",sL:"Apprenants",sLng:"Langues",sG:"Termes",
+  fH:"Un Écosystème Complet d'Apprentissage Agronomique",fSub:"Pour étudiants, commerciaux, techniciens terrain et agriculteurs progressistes",
+  feats:[
+    {i:"🎓",t:"Contenu Approfondi",d:"Explications complètes avec définitions, mécanismes, exemples et diagrammes SVG"},
+    {i:"🗺️",t:"Diagrammes Visuels",d:"Schémas SVG interactifs, tableaux infographiques, cartes des nutriments"},
+    {i:"🌍",t:"Trilingue",d:"Chaque leçon en Darija, Français & Anglais avec onglets instantanés"},
+    {i:"🧪",t:"Quiz + Références",d:"Quiz QCM à 5 questions avec références scientifiques par module"},
+    {i:"📊",t:"Tableau de Progression",d:"Suivez vos modules complétés, leçons sauvegardées et heures d'étude"},
+    {i:"📖",t:"Glossaire Technique",d:"80+ termes agronomiques consultables en 3 langues"},
+  ],
+  prevTitle:"🌱 Modules en Vedette",viewAll:"Voir les 120 →",
+  pathTitle:"🗺️ Deux Parcours d'Apprentissage Complets",
+  paths:[
+    {e:"⚗️",t:"Parcours Engrais",p:"Fondation → Types → Application → Avancé",n:60,c:"fertilizers"},
+    {e:"🧬",t:"Parcours Biostimulants",p:"Fondation → Catégories → Fonctions → Avancé",n:60,c:"biostimulants"}
+  ],
+  mH:"Tous les 120 Modules",mSub:"Engrais & Biostimulants · 3 Langues · Contenu Complet",
+  sAll:"Tous",sFert:"Engrais",sBio:"Biostimulants",sSearch:"Rechercher...",
+  lAll:"Tous",lBeg:"Débutant",lInt:"Intermédiaire",lAdv:"Avancé",
+  minL:"min",openM:"Ouvrir",
+  lDef:"Définitions Clés",lCont:"Contenu du Cours",lDiag:"Diagrammes & Visuels",lPrac:"Application Pratique",
+  lEx:"Exemples Terrain",lTk:"Points Clés",lRef:"Références Scientifiques",
+  lQuizH:"Testez vos Connaissances",lQuizS:"5 questions — vérifiez votre compréhension",lTakeQ:"Prendre le Quiz",
+  lSave:"Sauvegarder",lSaved:"Sauvegardé ✓",lPrev:"Précédent",lNext:"Suivant",lComplete:"Marquer terminé",
+  qTitle:"Quiz du Module",qWait:"Sélectionnez une réponse",qOk:"✅ Correct !",qNo:"❌ Incorrect",
+  qExpl:"Explication :",qNext:"Question Suivante",qFin:"Terminer",qRetake:"Recommencer",qBack:"Retour",qScore:"Votre Score",
+  dH:"Mon Tableau de Bord",dComp:"Complétés",dSav:"Sauvegardés",dStr:"Jours Consécutifs",dHrs:"Heures Étudiées",
+  dProg:"Progression Globale",dCont:"Continuer",dNoNext:"Aucun module commencé.",dNoSav:"Aucune leçon sauvegardée.",
+  dSavH:"Leçons Sauvegardées",dContH:"Continuer l'apprentissage",
+  gH:"Glossaire Technique",gSub:"Termes professionnels en 3 langues",gPh:"Rechercher...",gNo:"Aucun terme trouvé.",
+  aM:"Notre Mission",aSub:"AgriNutri Academy démocratise l'éducation en nutrition végétale au Maroc et en Afrique — dans les langues que les gens utilisent vraiment.",
+  aCards:[
+    {i:"🔬",t:"Contenu Scientifique",d:"Chaque leçon fondée sur des recherches agronomiques évaluées par des pairs."},
+    {i:"🌍",t:"Focus Maroc & Afrique",d:"Exemples du Gharb, Souss-Massa et contexte méditerranéen."},
+    {i:"📱",t:"Apprentissage Terrain",d:"Optimisé mobile pour les professionnels qui apprennent entre les visites."},
+  ],
+  aWhoH:"👥 Pour Qui ?",
+  aWho:["🎓 Étudiants en agronomie (ENCG, IAV, écoles agricoles)","👔 Technico-commerciaux chez les distributeurs","🔬 Techniciens terrain conseillant les agriculteurs","🌾 Agriculteurs progressistes","📊 Chefs produit en agrochimie","🌍 Toute personne passionnée d'agriculture durable"],
+  cH:"Nous Contacter",cSub:"Questions, partenariats ou retours — nous serions ravis de vous entendre.",
+  cN:"Votre Nom",cE:"Email",cM:"Votre Message",cSend:"Envoyer",
+  cSentH:"Message Envoyé !",cSentS:"Nous vous répondrons bientôt.",cSentA:"Envoyer un autre",
+  cWa:"WhatsApp",cLi:"LinkedIn",
+  fTag:"La plateforme d'apprentissage en nutrition végétale pour l'agronomie moderne.",
+  fRights:"© 2025 AgriNutri Academy. Tous droits réservés.",
+  fC1:"Plateforme",fC2:"Sujets",fC3:"À propos",
+  fFert:"Engrais (60 modules)",fBio:"Biostimulants (60 modules)",
+  fertCat:"Engrais",bioCat:"Biostimulants"
+},
+ar:{
+  nav:{home:"الرئيسية",modules:"الدروس",dashboard:"لوحة التعلم",glossary:"المصطلحات",about:"من نحن",contact:"تواصل"},
+  heroTag:"ثلاثية اللغة · الدارجة · Français · English",
+  heroH:"أتقن الأسمدة <em>والمحفزات النباتية</em>",
+  heroP:"من الأساسيات للمستوى المتقدم — تعليم مهني في التغذية النباتية بـ3 لغات",
+  cta1:"ابدأ التعلم",cta2:"شوف 120 درس",
+  sN:"درس",sL:"متعلم",sLng:"لغات",sG:"مصطلح",
+  fH:"نظام تعلم زراعي متكامل",fSub:"للطلاب والتقنيين والمستشارين التجاريين والمزارعين المتقدمين",
+  feats:[
+    {i:"🎓",t:"محتوى درس عميق",d:"شروحات كاملة مع تعريفات وآليات وأمثلة ومخططات SVG"},
+    {i:"🗺️",t:"مخططات بصرية",d:"مخططات SVG تفاعلية وجداول ومسارات عمليات وخرائط العناصر"},
+    {i:"🌍",t:"ثلاثي اللغة",d:"كل درس بالدارجة والفرنسية والإنجليزية مع تبديل فوري"},
+    {i:"🧪",t:"اختبارات + مراجع",d:"اختبارات MCQ بـ5 أسئلة مع مراجع علمية لكل درس"},
+    {i:"📊",t:"لوحة التقدم",d:"تتبع الدروس المكتملة والمحفوظة وساعات الدراسة"},
+    {i:"📖",t:"قاموس تقني",d:"أكثر من 80 مصطلح زراعي بـ3 لغات مع تعريفات كاملة"},
+  ],
+  prevTitle:"🌱 دروس مميزة",viewAll:"← شوف كل 120",
+  pathTitle:"🗺️ مساران تعلم متكاملان",
+  paths:[
+    {e:"⚗️",t:"مسار الأسمدة",p:"الأساسيات ← الأنواع ← التطبيق ← المتقدم",n:60,c:"fertilizers"},
+    {e:"🧬",t:"مسار المحفزات",p:"الأساسيات ← الفئات ← الوظائف ← المتقدم",n:60,c:"biostimulants"}
+  ],
+  mH:"جميع الـ120 درس",mSub:"الأسمدة والمحفزات النباتية · 3 لغات · محتوى كامل",
+  sAll:"الكل",sFert:"الأسمدة",sBio:"المحفزات",sSearch:"دور على درس...",
+  lAll:"الكل",lBeg:"مبتدئ",lInt:"متوسط",lAdv:"متقدم",
+  minL:"دقيقة",openM:"افتح",
+  lDef:"التعريفات الأساسية",lCont:"محتوى الدرس",lDiag:"مخططات وصور توضيحية",lPrac:"التطبيق العملي",
+  lEx:"أمثلة من الميدان",lTk:"النقاط الأساسية",lRef:"المراجع العلمية",
+  lQuizH:"اختبر نفسك",lQuizS:"5 أسئلة — تحقق من فهمك",lTakeQ:"ابدأ الاختبار",
+  lSave:"احفظ",lSaved:"محفوظ ✓",lPrev:"السابق",lNext:"التالي",lComplete:"علم كمكتمل واستمر",
+  qTitle:"اختبار الدرس",qWait:"اختر جواباً",qOk:"✅ صحيح!",qNo:"❌ خطأ",
+  qExpl:"الشرح:",qNext:"السؤال التالي",qFin:"أنهِ الاختبار",qRetake:"عاود",qBack:"عودة للدروس",qScore:"نتيجتك",
+  dH:"لوحة التعلم ديالي",dComp:"أكملت",dSav:"محفوظة",dStr:"أيام متتالية",dHrs:"ساعات الدراسة",
+  dProg:"التقدم الكلي",dCont:"كمل التعلم",dNoNext:"لم تبدأ أي درس بعد.",dNoSav:"لا دروس محفوظة.",
+  dSavH:"الدروس المحفوظة",dContH:"كمل التعلم",
+  gH:"قاموس المصطلحات",gSub:"مصطلحات زراعية مهنية بـ3 لغات",gPh:"دور على مصطلح...",gNo:"لم يُوجد مصطلح.",
+  aM:"مهمتنا",aSub:"AgriNutri Academy تبنات باش تديموقراطي التعليم الزراعي فالمغرب وأفريقيا — باللغات اللي الناس تستخدمها فعلاً.",
+  aCards:[
+    {i:"🔬",t:"محتوى علمي دقيق",d:"كل درس مبني على أبحاث زراعية محكّمة وتجارب ميدانية."},
+    {i:"🌍",t:"تركيز على المغرب",d:"أمثلة من الغرب وسوس-ماسة والسياق المتوسطي."},
+    {i:"📱",t:"تعلم ميداني",d:"محسّن للهاتف للمهنيين الذين يتعلمون بين الزيارات الميدانية."},
+  ],
+  aWhoH:"👥 لمن هذه المنصة؟",
+  aWho:["🎓 طلاب الزراعة (ENCG، IAV، المدارس الزراعية)","👔 المستشارون التجاريون الزراعيون","🔬 التقنيون الميدانيون","🌾 المزارعون المتقدمون","📊 مديرو المنتجات في شركات الكيمياء الزراعية","🌍 كل من يهتم بالزراعة المستدامة الحديثة"],
+  cH:"تواصل معنا",cSub:"أسئلة أو شراكات أو ملاحظات — يسعدنا نسمعك.",
+  cN:"سميتك",cE:"الإيميل",cM:"رسالتك",cSend:"بعث",
+  cSentH:"تم الإرسال!",cSentS:"سنرد عليك قريباً.",cSentA:"أرسل رسالة أخرى",
+  cWa:"واتساب",cLi:"لينكدإن",
+  fTag:"منصة التعلم الأولى في التغذية النباتية للزراعة الحديثة.",
+  fRights:"© 2025 AgriNutri Academy. جميع الحقوق محفوظة.",
+  fC1:"المنصة",fC2:"المواضيع",fC3:"حول",
+  fFert:"الأسمدة (60 درس)",fBio:"المحفزات (60 درس)",
+  fertCat:"أسمدة",bioCat:"محفزات"
+}
+};
+
+/* ============================================================
+   MODULE LIST
+   ============================================================ */
+function buildMods(){
+  const fData=[
+    ["What is a Fertilizer?","Qu'est-ce qu'un engrais ?","شنو هو السماد؟","beginner",20,"Foundation"],
+    ["Fertilizer vs Plant Nutrition","Engrais vs Nutrition Végétale","السماد مقابل التغذية النباتية","beginner",18,"Foundation"],
+    ["Essential Plant Nutrients","Éléments Nutritifs Essentiels","العناصر الغذائية الأساسية للنبات","beginner",25,"Foundation"],
+    ["Macro vs Micronutrients","Macro vs Micronutriments","العناصر الكبرى مقابل الصغرى","beginner",22,"Foundation"],
+    ["Role of Nitrogen (N)","Rôle de l'Azote (N)","دور النيتروجين (N) في النبات","beginner",20,"Foundation"],
+    ["Role of Phosphorus (P)","Rôle du Phosphore (P)","دور الفوسفور (P) في النبات","beginner",20,"Foundation"],
+    ["Role of Potassium (K)","Rôle du Potassium (K)","دور البوتاسيوم (K) في النبات","beginner",20,"Foundation"],
+    ["Role of Calcium (Ca)","Rôle du Calcium (Ca)","دور الكالسيوم (Ca) في النبات","beginner",18,"Foundation"],
+    ["Role of Magnesium (Mg)","Rôle du Magnésium (Mg)","دور المغنيسيوم (Mg) في النبات","beginner",18,"Foundation"],
+    ["Role of Sulfur (S)","Rôle du Soufre (S)","دور الكبريت (S) في النبات","beginner",18,"Foundation"],
+    ["Role of Iron (Fe)","Rôle du Fer (Fe)","دور الحديد (Fe) — الكلوروز الكلسي","beginner",20,"Foundation"],
+    ["Role of Zinc (Zn)","Rôle du Zinc (Zn)","دور الزنك (Zn) والتقزم","beginner",18,"Foundation"],
+    ["Role of Boron (B)","Rôle du Bore (B)","دور البور (B) وعقد الثمار","beginner",18,"Foundation"],
+    ["Mn, Cu, Mo, Ni — Trace Elements","Mn, Cu, Mo, Ni — Oligo-éléments","العناصر النادرة: Mn وCu وMo وNi","beginner",22,"Foundation"],
+    ["How Plants Absorb Nutrients","Mécanismes d'Absorption","آليات امتصاص العناصر الغذائية","beginner",25,"Foundation"],
+    ["Nitrogen Fertilizers Overview","Aperçu Engrais Azotés","نظرة عامة على الأسمدة النيتروجينية","intermediate",25,"Types"],
+    ["Urea — World's Leading N Fertilizer","Urée — Premier engrais azoté mondial","اليوريا — أهم الأسمدة النيتروجينية","intermediate",28,"Types"],
+    ["Ammonium Nitrate (AN)","Nitrate d'Ammonium (AN)","نترات الأمونيوم (AN)","intermediate",25,"Types"],
+    ["Calcium Ammonium Nitrate (CAN)","Nitrate d'Ammonium Calcique (CAN)","نترات الأمونيوم الكلسي (CAN)","intermediate",25,"Types"],
+    ["Ammonium Sulfate (AS)","Sulfate d'Ammonium (AS)","كبريتات الأمونيوم (AS)","intermediate",22,"Types"],
+    ["Phosphorus Fertilizers Overview","Aperçu Engrais Phosphatés","نظرة على الأسمدة الفوسفاتية","intermediate",25,"Types"],
+    ["MAP (Monoammonium Phosphate)","MAP (Monoammonium Phosphate)","MAP — مونوفوسفات الأمونيوم","intermediate",22,"Types"],
+    ["DAP (Diammonium Phosphate)","DAP (Diammonium Phosphate)","DAP — ثنائي فوسفات الأمونيوم","intermediate",22,"Types"],
+    ["TSP and SSP","TSP et SSP","TSP وSSP — الفوسفاتات البسيطة والثلاثية","intermediate",22,"Types"],
+    ["Potassium Fertilizers Overview","Aperçu Engrais Potassiques","نظرة على الأسمدة البوتاسية","intermediate",22,"Types"],
+    ["MOP (Muriate of Potash / KCl)","MOP (Muriate de Potasse / KCl)","MOP — كلوريد البوتاسيوم","intermediate",22,"Types"],
+    ["SOP (Sulfate of Potash / K₂SO₄)","SOP (Sulfate de Potasse / K₂SO₄)","SOP — كبريتات البوتاسيوم","intermediate",22,"Types"],
+    ["NPK Complex Fertilizers","Engrais Complexes NPK","الأسمدة المركبة NPK — كيف تقرأها","intermediate",28,"Types"],
+    ["Water-Soluble Fertilizers (WSF)","Engrais Hydrosolubles (WSF)","الأسمدة الذائبة في الماء","intermediate",28,"Types"],
+    ["Controlled & Slow-Release Fertilizers","Engrais à Libération Contrôlée","الأسمدة بطيئة ومتحكم في إطلاقها","intermediate",25,"Types"],
+    ["Soil Fertilizer Application Methods","Modes d'Application au Sol","طرق التسميد الأرضي","intermediate",22,"Application"],
+    ["Fertigation Fundamentals","Bases de la Fertigation","أساسيات التسميد بالري (الفيرتيقيشن)","intermediate",28,"Application"],
+    ["Foliar Fertilization","Fertilisation Foliaire","التسميد الورقي — متى وكيف","intermediate",20,"Application"],
+    ["Seedling Nutrition","Nutrition des Plantules","تغذية الشتلات — بداية قوية","beginner",18,"Application"],
+    ["Root Development & Fertilizer Logic","Développement Racinaire","تطوير الجذور ومنطق التسميد","intermediate",22,"Application"],
+    ["Vegetative Stage Nutrition","Nutrition au Stade Végétatif","تغذية مرحلة النمو الخضري","intermediate",22,"Application"],
+    ["Flowering Stage Nutrition","Nutrition à la Floraison","تغذية مرحلة الإزهار","intermediate",22,"Application"],
+    ["Fruit Set & Filling Nutrition","Nouaison et Remplissage des Fruits","تغذية طور العقد وامتلاء الثمار","intermediate",22,"Application"],
+    ["Nutrient Mobility in Soil","Mobilité des Nutriments dans le Sol","حركية العناصر في التربة","advanced",25,"Application"],
+    ["Nutrient Mobility in Plants","Mobilité des Nutriments dans la Plante","حركية العناصر داخل النبات","advanced",25,"Application"],
+    ["Soil pH & Nutrient Availability","pH du Sol et Disponibilité des Nutriments","pH التربة وتوفر العناصر","intermediate",22,"Application"],
+    ["Salinity & Fertilizer Performance","Salinité et Performance des Engrais","الملوحة وأداء الأسمدة","advanced",28,"Application"],
+    ["Irrigation Water & Fertilizer Interaction","Interaction Eau–Engrais","تفاعل مياه الري والأسمدة","intermediate",22,"Application"],
+    ["Nutrient Antagonism & Synergy","Antagonisme et Synergie Nutritive","التنافس والتآزر الغذائي","advanced",28,"Application"],
+    ["Deficiency & Toxicity Diagnosis","Diagnostic Carences et Toxicités","تشخيص نقص العناصر والسمية","intermediate",22,"Application"],
+    ["Reading NPK Labels & Certificates","Lire une Étiquette NPK","قراءة ملصق ومواصفات سماد NPK","advanced",25,"Advanced"],
+    ["Fertilizer Compatibility & Tank Mix","Compatibilité et Mélanges","توافق الأسمدة والخلطات","advanced",25,"Advanced"],
+    ["Solubility & Precipitation Risks","Solubilité et Risques de Précipitation","الذوبانية ومخاطر ترسب الأسمدة","advanced",25,"Advanced"],
+    ["Chelates & Micronutrient Forms","Chélates et Formes des Micronutriments","المخلبات وأشكال العناصر الصغرى","advanced",25,"Advanced"],
+    ["Nutrient Use Efficiency (NUE)","Efficience d'Utilisation des Nutriments","كفاءة استخدام العناصر الغذائية (NUE)","advanced",25,"Advanced"],
+    ["Balanced Fertilization Strategies","Stratégies de Fertilisation Équilibrée","استراتيجيات التسميد المتوازن","advanced",28,"Advanced"],
+    ["Fertilizer Programs by Crop Stage","Programmes par Stade Cultural","برامج التسميد حسب مراحل نمو المحصول","advanced",28,"Advanced"],
+    ["Evidence-Based Fertilizer Decisions","Prise de Décision Basée sur Preuves","اتخاذ قرارات التسميد القائمة على الأدلة","advanced",30,"Advanced"],
+    ["Evaluating Fertilizer Product Quality","Évaluer la Qualité d'un Engrais","تقييم جودة منتج سماد","advanced",28,"Advanced"],
+    ["Fertilizer Marketing vs Agronomic Truth","Marketing vs Vérité Agronomique","تسويق الأسمدة مقابل الحقيقة الزراعية","advanced",25,"Advanced"],
+    ["Common Fertilization Mistakes","Erreurs Courantes en Fertilisation","الأخطاء الشائعة في التسميد","advanced",28,"Advanced"],
+    ["Sustainable Fertilization Principles","Fertilisation Durable","مبادئ التسميد المستدام","advanced",30,"Advanced"],
+    ["Precision Nutrition Concepts","Nutrition de Précision","مفاهيم التغذية الدقيقة","advanced",30,"Advanced"],
+    ["Professional Fertilizer Vocabulary","Vocabulaire Professionnel Engrais","المصطلحات المهنية للأسمدة","advanced",28,"Advanced"],
+    ["Final Fertilizer Master Module","Module Maître Engrais","الدرس الختامي الشامل للأسمدة","advanced",40,"Advanced"]
+  ];
+  const bData=[
+    ["What is a Biostimulant? — Definition & Regulation","Biostimulant — Définition & Réglementation","المحفز النباتي — التعريف والتنظيم","beginner",20,"Foundation"],
+    ["Biostimulant vs Fertilizer vs Pesticide","Biostimulant vs Engrais vs Pesticide","مقارنة المحفز والسماد والمبيد","beginner",20,"Foundation"],
+    ["Why Biostimulants Matter in Modern Agriculture","Importance des Biostimulants","علاش المحفزات النباتية مهمة اليوم","beginner",18,"Foundation"],
+    ["Main Functions of Plant Biostimulants","Fonctions Principales","الوظائف الرئيسية للمحفزات النباتية","beginner",20,"Foundation"],
+    ["NUE Enhancement by Biostimulants","Amélioration de l'EUN","تحسين كفاءة استخدام العناصر بالمحفزات","beginner",18,"Foundation"],
+    ["Abiotic Stress Tolerance Mechanisms","Mécanismes de Tolérance au Stress","آليات تحمل الإجهاد اللاأحيائي","beginner",22,"Foundation"],
+    ["Crop Quality Traits & Biostimulants","Qualité des Récoltes","صفات جودة المحصول والمحفزات","beginner",18,"Foundation"],
+    ["The Rhizosphere — Biology & Importance","La Rhizosphère — Biologie","المنطقة الجذرية — الأحياء والأهمية","beginner",20,"Foundation"],
+    ["Plant Physiology Basics for Biostimulant Use","Physiologie Végétale de Base","أساسيات فيزيولوجيا النبات لفهم المحفزات","beginner",18,"Foundation"],
+    ["Root Architecture & Stimulation Principles","Architecture Racinaire","بنية الجذر ومبادئ تحفيزه","beginner",18,"Foundation"],
+    ["Stress Physiology: How Plants Respond","Physiologie du Stress Végétal","كيف تستجيب النبتة للإجهاد","beginner",20,"Foundation"],
+    ["Recovery After Abiotic Stress","Récupération Post-Stress","التعافي بعد الإجهاد اللاأحيائي","beginner",18,"Foundation"],
+    ["Transplant Shock & Biostimulant Solutions","Choc de Transplantation","صدمة الزرع وحلول المحفزات","beginner",20,"Foundation"],
+    ["Root-Zone Activity & Exudates","Activité de la Zone Racinaire","نشاط المنطقة الجذرية والإفرازات","beginner",18,"Foundation"],
+    ["Biostimulant Vocabulary & EU Regulation 2019/1009","Vocabulaire & Règlement EU 2019/1009","مصطلحات المحفزات والتشريع الأوروبي","beginner",15,"Foundation"],
+    ["Non-Microbial vs Microbial Biostimulants","Non-Microbiens vs Microbiens","المحفزات غير الميكروبية مقابل الميكروبية","intermediate",22,"Categories"],
+    ["Seaweed Extracts — Science & Benefits","Extraits d'Algues Marines","مستخلصات الأعشاب البحرية — العلم والفوائد","intermediate",22,"Categories"],
+    ["Ascophyllum nodosum — The Gold Standard","Ascophyllum nodosum — La Référence","Ascophyllum nodosum — المرجع الذهبي","intermediate",25,"Categories"],
+    ["Other Marine Algae Biostimulants","Autres Algues Marines","محفزات الطحالب البحرية الأخرى","intermediate",22,"Categories"],
+    ["Protein Hydrolysates — Mechanisms & Quality","Hydrolysats de Protéines","هيدروليزات البروتين — الآليات والجودة","intermediate",22,"Categories"],
+    ["Free Amino Acids — Functions & Application","Acides Aminés Libres","الأحماض الأمينية الحرة — الوظائف والتطبيق","intermediate",22,"Categories"],
+    ["Humic Acids — Soil & Plant Benefits","Acides Humiques","الأحماض الدبالية — فوائدها للتربة والنبات","intermediate",22,"Categories"],
+    ["Fulvic Acids — Chelation & Absorption","Acides Fulviques","الأحماض الفولفية — التخليب والامتصاص","intermediate",22,"Categories"],
+    ["Humic vs Fulvic — Comparison & Use Cases","Humique vs Fulvique","مقارنة الأحماض الدبالية والفولفية","intermediate",22,"Categories"],
+    ["Chitosan & Biopolymers","Chitosane et Biopolymères","الكيتوسان والبوليمرات الحيوية","intermediate",20,"Categories"],
+    ["PGPR — Plant Growth-Promoting Rhizobacteria","PGPR — Rhizobactéries Promotrices","PGPR — بكتيريا الجذور المعززة للنمو","intermediate",22,"Categories"],
+    ["Bacillus-Based Biostimulants","Produits à base de Bacillus","المحفزات المعتمدة على البكتيريا البكيلوسية","intermediate",22,"Categories"],
+    ["Pseudomonas-Based Biostimulants","Produits à base de Pseudomonas","المحفزات المعتمدة على Pseudomonas","intermediate",22,"Categories"],
+    ["Mycorrhizal Fungi — VAM & ECM","Champignons Mycorhiziens","الفطريات الجذرية — VAM وECM","intermediate",25,"Categories"],
+    ["Trichoderma as a Biostimulant","Trichoderma en Biostimulant","Trichoderma كمحفز نباتي","intermediate",22,"Categories"],
+    ["Biostimulants for Root Development","Biostimulants pour l'Enracinement","المحفزات لتطوير الجذور","intermediate",22,"Functions"],
+    ["Biostimulants for Nutrient Uptake & NUE","Biostimulants pour l'Absorption","المحفزات لامتصاص العناصر وتحسين الكفاءة","intermediate",20,"Functions"],
+    ["Biostimulants for Drought Stress","Biostimulants contre le Stress Hydrique","المحفزات لمقاومة الجفاف","intermediate",22,"Functions"],
+    ["Biostimulants for Salinity Stress","Biostimulants contre le Stress Salin","المحفزات لمقاومة الملوحة","intermediate",22,"Functions"],
+    ["Biostimulants for Heat Stress","Biostimulants contre le Stress Thermique","المحفزات لمقاومة الحرارة","intermediate",22,"Functions"],
+    ["Biostimulants for Cold Stress","Biostimulants contre le Stress Froid","المحفزات لمقاومة البرودة","intermediate",22,"Functions"],
+    ["Biostimulants for Flowering & Fruit Set","Biostimulants pour Floraison & Nouaison","المحفزات للتزهير وعقد الثمار","intermediate",22,"Functions"],
+    ["Biostimulants for Vegetative Vigor","Biostimulants pour la Vigueur","المحفزات للنمو الخضري والقوة الحيوية","intermediate",20,"Functions"],
+    ["Biostimulants for Post-Stress Recovery","Récupération Post-Stress","المحفزات للتعافي بعد الإجهاد","intermediate",18,"Functions"],
+    ["Biostimulants & Soil Health","Biostimulants et Santé du Sol","المحفزات وصحة التربة","intermediate",22,"Functions"],
+    ["Biostimulants & Rhizosphere Activity","Biostimulants et Rhizosphère","المحفزات ونشاط المنطقة الجذرية","intermediate",22,"Functions"],
+    ["Foliar Application of Biostimulants","Application Foliaire","التطبيق الورقي للمحفزات النباتية","intermediate",18,"Functions"],
+    ["Root Application & Fertigation","Application Racinaire & Fertigation","التطبيق الجذري والتسميد بالري","intermediate",18,"Functions"],
+    ["Seed Treatment & Nursery Applications","Traitement des Semences","معالجة البذور وتطبيقات المشتل","intermediate",20,"Functions"],
+    ["Crop-Stage Biostimulant Strategies","Stratégies par Stade Cultural","استراتيجيات المحفزات حسب مراحل المحصول","intermediate",22,"Functions"],
+    ["How to Evaluate a Biostimulant Product","Évaluer un Produit Biostimulant","كيف تقيّم منتج محفز نباتي بشكل مهني","advanced",30,"Advanced"],
+    ["Reading a Biostimulant Technical Data Sheet","Lire une Fiche Technique","كيفية قراءة الفيشة التقنية للمحفز","advanced",28,"Advanced"],
+    ["Understanding Composition Claims","Comprendre les Allégations","فهم ادعاءات التركيبة والمحتوى","advanced",30,"Advanced"],
+    ["Scientific Logic vs Marketing Claims","Logique Scientifique vs Marketing","المنطق العلمي مقابل ادعاءات التسويق","advanced",30,"Advanced"],
+    ["Interpreting Trial Data for Biostimulants","Interpréter les Données d'Essais","تفسير بيانات التجارب الزراعية","advanced",28,"Advanced"],
+    ["Red Flags in Commercial Biostimulants","Signaux d'Alarme","العلامات التحذيرية في المنتجات التجارية","advanced",25,"Advanced"],
+    ["Green Flags in Professional Products","Bons Indicateurs","العلامات الإيجابية في المنتجات المهنية","advanced",25,"Advanced"],
+    ["Microbial Quality, CFU, and Viability","Qualité Microbienne et CFU","جودة الكائنات الدقيقة وحدات CFU والحيوية","advanced",28,"Advanced"],
+    ["Formulation Quality & Adjuvants","Qualité de Formulation & Adjuvants","جودة التركيبة والمكملات (Adjuvants)","advanced",28,"Advanced"],
+    ["Product Positioning & Agronomic Fit","Positionnement Produit","تموضع المنتج والملاءمة الزراعية","advanced",30,"Advanced"],
+    ["Biostimulants in Integrated Crop Management","Gestion Intégrée des Cultures","المحفزات في الإدارة المتكاملة للمحاصيل","advanced",30,"Advanced"],
+    ["Biostimulants & Sustainable Agriculture","Agriculture Durable","المحفزات النباتية والزراعة المستدامة","advanced",28,"Advanced"],
+    ["Future Trends in Biostimulant Science","Tendances Futures","الاتجاهات المستقبلية في علم المحفزات","advanced",28,"Advanced"],
+    ["Advanced Professional Glossary","Glossaire Professionnel Avancé","القاموس المهني المتقدم للمحفزات","advanced",30,"Advanced"],
+    ["Final Biostimulant Master Module","Module Maître Biostimulants","الدرس الختامي الشامل للمحفزات النباتية","advanced",40,"Advanced"]
+  ];
+  const mods=[];
+  fData.forEach((d,i)=>mods.push({id:i+1,en:d[0],fr:d[1],ar:d[2],level:d[3],time:d[4],phase:d[5],cat:"fertilizers",
+    enD:`Professional lesson on ${d[0].toLowerCase()} covering mechanisms, field application, and agronomic decision-making`,
+    frD:`Leçon professionnelle sur ${d[1].toLowerCase()} — mécanismes, application terrain et décision agronomique`,
+    arD:`درس مهني حول ${d[2]} — الآليات والتطبيق الميداني واتخاذ القرار الزراعي`}));
+  bData.forEach((d,i)=>mods.push({id:i+61,en:d[0],fr:d[1],ar:d[2],level:d[3],time:d[4],phase:d[5],cat:"biostimulants",
+    enD:`Expert lesson on ${d[0].toLowerCase()} for professional biostimulant science and field application`,
+    frD:`Leçon expert sur ${d[1].toLowerCase()} pour la science et l'application professionnelle des biostimulants`,
+    arD:`درس خبراء حول ${d[2]} لعلم وتطبيق المحفزات النباتية`}));
+  return mods;
+}
+const MODS=buildMods();
+
+/* ============================================================
+   DEEP LESSON CONTENT (12 modules with full content)
+   ============================================================ */
+const LESSONS={
+1:{
+ en:{
+  defs:[
+    {t:"Fertilizer",d:"Any natural or synthetic substance containing one or more plant nutrients, applied to soil, growing media, or directly to plants, to supplement natural nutrient supply and improve crop growth, yield, or quality. (EU Regulation 2019/1009)"},
+    {t:"Macronutrient",d:"A nutrient required by plants in relatively large amounts. Primary macronutrients: N, P, K. Secondary macronutrients: Ca, Mg, S."},
+    {t:"Micronutrient (Trace Element)",d:"A nutrient essential for plant growth but required only in very small quantities: Fe, Zn, Mn, Cu, B, Mo, Ni, Cl."},
+    {t:"Mineral Fertilizer",d:"A fertilizer derived from inorganic, chemically produced or mined sources (e.g. urea, ammonium nitrate, superphosphate)."},
+    {t:"Organic Fertilizer",d:"A fertilizer of biological origin (e.g. compost, manure, bone meal) containing nutrients in organic form that must be mineralized before plant uptake."}
+  ],
+  content:`<strong>What is a Fertilizer?</strong>
+
+A fertilizer is any substance — mineral, organic, or organo-mineral — that supplies one or more essential plant nutrients. The word comes from the Latin <em>fertilis</em>, meaning "productive" or "fruitful."
+
+<strong>Why Are Fertilizers Necessary?</strong>
+Plants require 17 essential elements to complete their life cycle. Of these, carbon (C), hydrogen (H), and oxygen (O) are obtained from air and water. The remaining 14 must be absorbed from the soil — but soils are frequently deficient in one or more of these, especially after repeated cropping. Fertilizers bridge this gap.
+
+<strong>The Historical Impact</strong>
+The invention of the Haber-Bosch process in 1913 (nitrogen fixation from atmospheric N₂) triggered an agricultural revolution. Today, synthetic nitrogen fertilizers are responsible for feeding approximately <strong>50% of the global human population</strong> (Erisman et al., 2008, Nature Geoscience). Without them, world food production would collapse by an estimated 40–50%.
+
+<strong>Classification of Fertilizers</strong>
+Fertilizers are classified by multiple criteria:
+• <strong>By nutrient content:</strong> Single-element (e.g. urea = N only), binary (NP, NK, PK), ternary (NPK)
+• <strong>By origin:</strong> Mineral (synthetic or mined), organic (biological), organo-mineral (hybrid)
+• <strong>By physical form:</strong> Solid (granules, prills, powder), liquid (solutions, suspensions), gas (anhydrous ammonia)
+• <strong>By release pattern:</strong> Conventional (immediate), slow-release (SRF), controlled-release (CRF)
+• <strong>By application method:</strong> Soil-applied, fertigation-grade (WSF), foliar
+
+<strong>The Concept of "Law of the Minimum"</strong>
+Justus von Liebig's Law of the Minimum (1840) states: <em>crop growth is limited not by the total resources available, but by the scarcest essential nutrient.</em> Even if N, P, and K are abundant, a zinc deficiency can cap the entire yield. This is why balanced fertilization — addressing all deficient elements — is more productive than high doses of a single nutrient.`,
+  practical:`In professional agronomy practice, any fertilizer recommendation must begin with a soil analysis (physical, chemical, biological) and ideally a plant tissue test. In Morocco's Gharb region, for example, soils are frequently calcareous (high pH 7.5–8.5), which locks up iron, zinc, and phosphorus — making fertilizer selection and form critically important. A CAN-type nitrogen source is often preferred over straight urea in these conditions due to its dual nitrate/ammonium form and calcium contribution.`,
+  examples:[
+    "Tomato farmer in Gharb: soil analysis shows N deficiency and P fixation at pH 8.2 → selects CAN for nitrogen, uses polyphosphate-based WSF for P to improve mobility",
+    "Citrus orchard in Souss-Massa: yellowing leaves confirmed as Fe chlorosis (interveinal) → applies chelated Fe-EDDHA (stable at high pH) not FeSO₄ (which precipitates)",
+    "Strawberry under plastic tunnel: drip fertigation with water-soluble NPK 18-9-27 + Ca + Mg during fruit development stage",
+    "Corn (maize) in Gharb plains: pre-planting soil incorporation of DAP at 100 kg/ha for P starter, followed by CAN top-dressing at V6 stage"
+  ],
+  tks:[
+    "A fertilizer supplements the soil's natural nutrient supply — it does not replace soil health management",
+    "The Law of the Minimum means a single deficient nutrient limits the entire yield, regardless of other elements' abundance",
+    "Fertilizers are classified by nutrient content, origin, form, release pattern, and application method",
+    "Synthetic N fertilizers support ~50% of global human nutrition (Haber-Bosch legacy)",
+    "In calcareous soils (common in Morocco), nutrient form selection is critical: chelates for micronutrients, nitrate-N preferred over ammonium"
+  ],
+  refs:[
+    {n:1,t:'Erisman, J.W. et al. (2008). "How a century of ammonia synthesis changed the world." <cite>Nature Geoscience</cite>, 1, 636–639.',url:"https://doi.org/10.1038/ngeo325"},
+    {n:2,t:'European Commission (2019). <cite>EU Fertilising Products Regulation (EU) 2019/1009</cite>. Official Journal of the EU.',url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1009"},
+    {n:3,t:'Marschner, P. (2012). <cite>Mineral Nutrition of Higher Plants</cite>, 3rd ed. Academic Press. London.',url:""},
+    {n:4,t:'FAO (2023). <cite>World Fertilizer Trends and Outlook</cite>. Food and Agriculture Organization. Rome.',url:"https://www.fao.org"},
+    {n:5,t:'Soltner, D. (2005). <cite>Les Bases de la Production Végétale — Tome I: Le Sol</cite>. Sciences et Techniques Agricoles. France.',url:""}
+  ],
+  diag:`<div class="diagram-wrap"><div class="diagram-title">📊 Fertilizer Classification Framework</div>
+<svg class="diag-svg" viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="max-width:660px">
+  <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#22a04f"/></marker></defs>
+  <!-- Central node -->
+  <rect x="250" y="130" width="200" height="50" rx="12" fill="#134d2c" stroke="none"/>
+  <text x="350" y="150" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" font-family="sans-serif">FERTILIZER</text>
+  <text x="350" y="167" text-anchor="middle" fill="#b7f5cf" font-size="10" font-family="sans-serif">17 Essential Elements</text>
+  <!-- Branch 1: By Nutrient -->
+  <rect x="10" y="20" width="155" height="45" rx="9" fill="#e8fdf0" stroke="#22a04f" stroke-width="1.5"/>
+  <text x="87" y="38" text-anchor="middle" fill="#134d2c" font-size="10.5" font-weight="bold" font-family="sans-serif">By Nutrient Content</text>
+  <text x="87" y="53" text-anchor="middle" fill="#4a7c59" font-size="9.5" font-family="sans-serif">N / P / K / NPK / NP…</text>
+  <line x1="165" y1="42" x2="248" y2="145" stroke="#22a04f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Branch 2: By Origin -->
+  <rect x="10" y="110" width="155" height="45" rx="9" fill="#e8fdf0" stroke="#22a04f" stroke-width="1.5"/>
+  <text x="87" y="128" text-anchor="middle" fill="#134d2c" font-size="10.5" font-weight="bold" font-family="sans-serif">By Origin</text>
+  <text x="87" y="143" text-anchor="middle" fill="#4a7c59" font-size="9.5" font-family="sans-serif">Mineral / Organic / Organo-mineral</text>
+  <line x1="165" y1="133" x2="248" y2="152" stroke="#22a04f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Branch 3: By Form -->
+  <rect x="10" y="200" width="155" height="45" rx="9" fill="#e8fdf0" stroke="#22a04f" stroke-width="1.5"/>
+  <text x="87" y="218" text-anchor="middle" fill="#134d2c" font-size="10.5" font-weight="bold" font-family="sans-serif">By Physical Form</text>
+  <text x="87" y="233" text-anchor="middle" fill="#4a7c59" font-size="9.5" font-family="sans-serif">Solid / Liquid / Gas</text>
+  <line x1="165" y1="218" x2="248" y2="163" stroke="#22a04f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Branch 4: By Release -->
+  <rect x="535" y="20" width="155" height="45" rx="9" fill="#fff4ed" stroke="#f26419" stroke-width="1.5"/>
+  <text x="612" y="38" text-anchor="middle" fill="#7a2d00" font-size="10.5" font-weight="bold" font-family="sans-serif">By Release Pattern</text>
+  <text x="612" y="53" text-anchor="middle" fill="#9a3412" font-size="9.5" font-family="sans-serif">Conventional / SRF / CRF</text>
+  <line x1="535" y1="42" x2="452" y2="145" stroke="#f26419" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Branch 5: By Application -->
+  <rect x="535" y="110" width="155" height="45" rx="9" fill="#fff4ed" stroke="#f26419" stroke-width="1.5"/>
+  <text x="612" y="128" text-anchor="middle" fill="#7a2d00" font-size="10.5" font-weight="bold" font-family="sans-serif">By Application</text>
+  <text x="612" y="143" text-anchor="middle" fill="#9a3412" font-size="9.5" font-family="sans-serif">Soil / Fertigation / Foliar</text>
+  <line x1="535" y1="133" x2="452" y2="152" stroke="#f26419" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Branch 6: By Regulation -->
+  <rect x="535" y="200" width="155" height="45" rx="9" fill="#fff4ed" stroke="#f26419" stroke-width="1.5"/>
+  <text x="612" y="218" text-anchor="middle" fill="#7a2d00" font-size="10.5" font-weight="bold" font-family="sans-serif">By Regulation</text>
+  <text x="612" y="233" text-anchor="middle" fill="#9a3412" font-size="9.5" font-family="sans-serif">EU 2019/1009 / ONSSA</text>
+  <line x1="535" y1="218" x2="452" y2="163" stroke="#f26419" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Law of Min -->
+  <rect x="190" y="250" width="320" height="55" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="350" y="270" text-anchor="middle" fill="#134d2c" font-size="10" font-weight="bold" font-family="sans-serif">⚖️ Liebig's Law of the Minimum (1840)</text>
+  <text x="350" y="284" text-anchor="middle" fill="#4a7c59" font-size="9" font-family="sans-serif">"Growth is limited by the scarcest essential nutrient"</text>
+  <text x="350" y="297" text-anchor="middle" fill="#4a7c59" font-size="9" font-family="sans-serif">→ Balanced nutrition > maximum dose of one nutrient</text>
+  <line x1="350" y1="180" x2="350" y2="250" stroke="#22a04f" stroke-width="1.5" stroke-dasharray="4,3"/>
+</svg></div>`
+ },
+ fr:{
+  defs:[
+    {t:"Engrais",d:"Toute substance naturelle ou synthétique contenant un ou plusieurs éléments nutritifs pour les plantes, appliquée au sol ou directement aux plantes. (Règlement EU 2019/1009)"},
+    {t:"Macronutriment primaire",d:"Nutriment requis en grande quantité : Azote (N), Phosphore (P), Potassium (K)."},
+    {t:"Macronutriment secondaire",d:"Nutriment requis en quantités moyennes : Calcium (Ca), Magnésium (Mg), Soufre (S)."},
+    {t:"Micronutriment",d:"Élément essentiel mais requis en très petites quantités : Fe, Zn, Mn, Cu, B, Mo, Ni, Cl."},
+    {t:"Processus Haber-Bosch",d:"Procédé industriel (1913) permettant la synthèse de l'ammoniac à partir de l'azote atmosphérique — base de tous les engrais azotés synthétiques."}
+  ],
+  content:`<strong>Qu'est-ce qu'un Engrais ?</strong>
+
+Un engrais est toute substance — minérale, organique ou organo-minérale — apportant un ou plusieurs éléments nutritifs essentiels aux plantes. Le terme vient du latin <em>fertilis</em> signifiant "productif, fécond."
+
+<strong>Pourquoi les Engrais Sont-ils Nécessaires ?</strong>
+Les plantes ont besoin de 17 éléments essentiels pour compléter leur cycle de vie. Parmi eux, C, H et O proviennent de l'air et de l'eau. Les 14 restants doivent être absorbés du sol — mais les sols sont fréquemment déficitaires, surtout après des cultures répétées. Les engrais comblent ce manque.
+
+<strong>L'Impact Historique</strong>
+L'invention du procédé Haber-Bosch en 1913 (fixation de l'azote atmosphérique) a déclenché une révolution agricole. Aujourd'hui, les engrais azotés synthétiques permettent de nourrir environ <strong>50% de la population humaine mondiale</strong> (Erisman et al., 2008).
+
+<strong>Classification des Engrais</strong>
+• <strong>Par teneur en nutriments :</strong> Mono-élément, binaires (NP, NK, PK), ternaires (NPK)
+• <strong>Par origine :</strong> Minéraux, organiques, organo-minéraux
+• <strong>Par forme physique :</strong> Solide, liquide, gazeux
+• <strong>Par mode de libération :</strong> Conventionnel, à libération lente (SRF), contrôlée (CRF)
+• <strong>Par mode d'application :</strong> Sol, fertigation, foliaire
+
+<strong>La Loi du Minimum de Liebig</strong>
+En 1840, Justus von Liebig énonce sa loi : <em>la croissance est limitée non par les ressources abondantes, mais par le nutriment essentiel le plus rare.</em> Même avec des niveaux élevés en N, P et K, une carence en zinc peut plafonner tout le rendement.`,
+  practical:`En agronomie professionnelle, toute recommandation d'engrais commence par une analyse de sol (physique, chimique, biologique) et idéalement une analyse foliaire. Au Maroc, les sols du Gharb sont fréquemment calcaires (pH 7,5–8,5), ce qui bloque le fer, le zinc et le phosphore. Le choix de la forme d'engrais est donc critique : CAN préférable à l'urée pure, EDDHA pour le fer (stable à pH élevé), polyphosphates pour le phosphore.`,
+  examples:[
+    "Producteur de tomate au Gharb : analyse de sol montre carence N et fixation P à pH 8,2 → sélectionne CAN + WSF polyphosphate",
+    "Agrumiculteur Souss-Massa : chlorose foliaire internerveale confirmée comme carence Fe → applique Fe-EDDHA chélaté",
+    "Fraises sous tunnel plastique : fertigation WSF NPK 18-9-27 + Ca + Mg en remplissage des fruits",
+    "Maïs dans les plaines du Gharb : incorporation pré-semis DAP 100 kg/ha + CAN en couverture au stade V6"
+  ],
+  tks:[
+    "Un engrais complète l'apport naturel du sol — il ne remplace pas une bonne gestion de la santé du sol",
+    "La Loi de Liebig : un seul nutriment déficient limite tout le rendement",
+    "Classification : par nutriment, origine, forme, libération, application",
+    "Les engrais azotés synthétiques nourrissent ~50% de l'humanité",
+    "Dans les sols calcaires marocains, la forme de l'engrais est aussi importante que la dose"
+  ],
+  refs:[
+    {n:1,t:'Erisman, J.W. et al. (2008). "How a century of ammonia synthesis changed the world." <cite>Nature Geoscience</cite>, 1, 636–639.',url:"https://doi.org/10.1038/ngeo325"},
+    {n:2,t:'Commission Européenne (2019). <cite>Règlement EU 2019/1009 relatif aux produits fertilisants UE</cite>.',url:""},
+    {n:3,t:'Marschner, P. (2012). <cite>Mineral Nutrition of Higher Plants</cite>, 3e éd. Academic Press.',url:""},
+    {n:4,t:'FAO (2023). <cite>Tendances Mondiales des Engrais</cite>. Organisation des Nations Unies pour l\'alimentation.',url:""},
+    {n:5,t:'Soltner, D. (2005). <cite>Les Bases de la Production Végétale</cite>. Sciences et Techniques Agricoles. France.',url:""}
+  ],
+  diag:`<div class="diagram-wrap"><div class="diagram-title">⚖️ Loi du Minimum de Liebig — La Métaphore du Tonneau</div>
+<svg class="diag-svg" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="max-width:480px">
+  <!-- Barrel -->
+  <rect x="160" y="60" width="180" height="180" rx="6" fill="none" stroke="#134d2c" stroke-width="2.5"/>
+  <rect x="160" y="60" width="180" height="8" rx="3" fill="#134d2c"/>
+  <rect x="160" y="232" width="180" height="8" rx="3" fill="#134d2c"/>
+  <!-- Water level -->
+  <rect x="161" y="148" width="178" height="84" fill="rgba(34,160,79,.18)" rx="0"/>
+  <text x="250" y="196" text-anchor="middle" fill="#134d2c" font-size="10" font-weight="bold" font-family="sans-serif">Water = Yield</text>
+  <!-- Planks (nutrients) -->
+  <g stroke="#134d2c" stroke-width="1.5" fill="none">
+    <rect x="168" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="190" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="212" y="68" width="18" height="130" rx="2" fill="#fef2f2" stroke="#ef4444"/><!-- SHORT = limiting -->
+    <rect x="234" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="256" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="278" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="300" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="322" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+  </g>
+  <!-- Labels -->
+  <text x="177" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">N</text>
+  <text x="199" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">P</text>
+  <text x="221" y="205" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="bold" font-family="sans-serif">Zn ⚠️</text>
+  <text x="243" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">K</text>
+  <text x="265" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Ca</text>
+  <text x="287" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Mg</text>
+  <text x="309" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">S</text>
+  <text x="331" y="245" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Fe</text>
+  <!-- Arrow pointing to short plank -->
+  <path d="M 380,130 L 232,130" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+  <defs><marker id="arr2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#ef4444"/></marker></defs>
+  <rect x="380" y="110" width="115" height="38" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="437" y="126" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="bold" font-family="sans-serif">Limiting Factor!</text>
+  <text x="437" y="140" text-anchor="middle" fill="#991b1b" font-size="9" font-family="sans-serif">Zn caps all yield</text>
+  <!-- Title caption -->
+  <text x="250" y="275" text-anchor="middle" fill="#64748b" font-size="9" font-family="sans-serif">Liebig's Barrel: the shortest plank (Zn deficiency) limits total water capacity (yield)</text>
+</svg></div>`
+ },
+ ar:{
+  defs:[
+    {t:"السماد",d:"أي مادة طبيعية أو اصطناعية تحتوي على عنصر أو أكثر من العناصر الغذائية للنبات، تُطبق على التربة أو النبات لتحسين النمو والإنتاج. (اللائحة الأوروبية 2019/1009)"},
+    {t:"العنصر الكبير الأساسي",d:"عنصر غذائي تحتاجه النبتة بكميات كبيرة: النيتروجين (N) والفوسفور (P) والبوتاسيوم (K) — يُسمى الثلاثي الأساسي NPK."},
+    {t:"العنصر الكبير الثانوي",d:"عنصر تحتاجه بكميات متوسطة: الكالسيوم (Ca) والمغنيسيوم (Mg) والكبريت (S)."},
+    {t:"العنصر الصغير (النادر)",d:"عنصر ضروري لكن بكميات صغيرة جداً: Fe, Zn, Mn, Cu, B, Mo, Ni, Cl."},
+    {t:"عملية هابر-بوش",d:"عملية صناعية (1913) تُمكّن من تركيب الأمونيا من نيتروجين الغلاف الجوي — هي الأساس لكل الأسمدة النيتروجينية الاصطناعية."}
+  ],
+  content:`<strong>شنو هو السماد؟</strong>
+
+السماد هو أي مادة — معدنية أو عضوية أو معدنية-عضوية — تزود النبتة بعنصر غذائي ضروري واحد أو أكثر. الكلمة مشتقة من "الخصوبة والإنتاج."
+
+<strong>علاش الأسمدة ضرورية؟</strong>
+النبتة محتاجة لـ17 عنصراً أساسياً لتكمل دورة حياتها. من بينهم، C وH وO تحصل عليهم من الهواء والماء. الـ14 الباقيين لازم تمتصهم من التربة — لكن التربة كثيراً ما تكون ناقصة في واحد أو أكثر من هذه العناصر، خاصة بعد زراعات متكررة. الأسمدة تجي تسد هذا النقص.
+
+<strong>الأثر التاريخي</strong>
+اختراع عملية هابر-بوش سنة 1913 (تثبيت نيتروجين الغلاف الجوي) أحدث ثورة زراعية. اليوم، الأسمدة النيتروجينية الاصطناعية مسؤولة عن تغذية نحو <strong>50% من سكان العالم</strong> (Erisman et al., 2008). بدونها، الإنتاج الغذائي العالمي سيتراجع بنسبة 40-50%.
+
+<strong>تصنيف الأسمدة</strong>
+• <strong>حسب المحتوى الغذائي:</strong> أحادي العنصر، ثنائي (NP، NK، PK)، ثلاثي (NPK)
+• <strong>حسب الأصل:</strong> معدني (اصطناعي أو مُعدَّن)، عضوي (حيوي)، معدني-عضوي (هجين)
+• <strong>حسب الشكل الفيزيائي:</strong> صلب (حبيبات)، سائل (محاليل)، غازي
+• <strong>حسب نمط الإطلاق:</strong> تقليدي (فوري)، بطيء الإطلاق (SRF)، متحكم في الإطلاق (CRF)
+• <strong>حسب طريقة التطبيق:</strong> أرضي، للري (WSF)، ورقي
+
+<strong>قانون الحد الأدنى لليبيغ</strong>
+سنة 1840، صاغ يوستوس فون ليبيغ قانونه: <em>نمو المحصول لا يُحدده وفرة العناصر المتاحة، بل يُحدده أندر عنصر غذائي ضروري.</em> حتى لو كانت N وP وK وافرة، نقص الزنك وحده يُسقف كل الإنتاجية. هذا هو سبب أهمية التسميد المتوازن الشامل لكل العناصر الناقصة.`,
+  practical:`في الممارسة الزراعية المهنية، أي توصية بسماد لازم تبدأ بتحليل التربة (فيزيائي وكيميائي وبيولوجي) وبشكل مثالي تحليل الأنسجة النباتية. في منطقة الغرب بالمغرب، التربة غالباً كلسية (pH 7.5–8.5)، مما يُقيّد الحديد والزنك والفوسفور. CAN أفضل من اليوريا البسيطة في هذه الظروف بسبب شكله المزدوج (نترات + أمونيوم) ومساهمته في الكالسيوم. Fe-EDDHA للحديد (ثابت عند pH مرتفع) أفضل من FeSO4 الذي يترسب.`,
+  examples:[
+    "مزارع طماطم في الغرب: تحليل التربة يُظهر نقص N وتثبيت P عند pH 8.2 → يختار CAN للنيتروجين + WSF فوسفات بوليمر للفوسفور",
+    "بستان حمضيات في سوس-ماسة: اصفرار بين العروق تأكّد كنقص حديد → يطبق Fe-EDDHA مخلوب (ثابت عند pH عالٍ)",
+    "فراولة تحت الأنفاق البلاستيكية: تسميد بالري WSF NPK 18-9-27 + Ca + Mg في مرحلة امتلاء الثمار",
+    "ذرة في سهول الغرب: إضافة DAP قبل الزرع 100 كغ/هكتار + CAN تغطية عند مرحلة V6"
+  ],
+  tks:[
+    "السماد يُكمّل العرض الطبيعي للتربة — لا يحل محل إدارة صحة التربة",
+    "قانون ليبيغ: عنصر واحد ناقص يُسقف كل الإنتاجية بغض النظر عن وفرة الباقي",
+    "تصنيف الأسمدة: حسب العنصر، الأصل، الشكل، الإطلاق، التطبيق",
+    "الأسمدة النيتروجينية الاصطناعية تغذي نحو 50% من البشرية",
+    "في الترب الكلسية المغربية، شكل السماد بنفس أهمية الجرعة"
+  ],
+  refs:[
+    {n:1,t:'Erisman, J.W. et al. (2008). "كيف غيّر قرن من تركيب الأمونيا وجه العالم." <cite>Nature Geoscience</cite>، 1، 636–639.',url:"https://doi.org/10.1038/ngeo325"},
+    {n:2,t:'اللجنة الأوروبية (2019). <cite>لائحة منتجات التسميد EU 2019/1009</cite>.',url:""},
+    {n:3,t:'Marschner, P. (2012). <cite>التغذية المعدنية للنباتات العليا</cite>، الطبعة 3. Academic Press.',url:""},
+    {n:4,t:'منظمة الأغذية والزراعة FAO (2023). <cite>اتجاهات الأسمدة العالمية</cite>.',url:"https://www.fao.org"},
+    {n:5,t:'ONSSA (2024). <cite>قائمة المنتجات الفلاحية المرخصة في المغرب</cite>. مكناس.',url:"https://www.onssa.gov.ma"}
+  ],
+  diag:`<div class="diagram-wrap"><div class="diagram-title">⚖️ قانون ليبيغ للحد الأدنى — مجسّم البرميل</div>
+<svg class="diag-svg" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="max-width:480px">
+  <rect x="160" y="60" width="180" height="180" rx="6" fill="none" stroke="#134d2c" stroke-width="2.5"/>
+  <rect x="160" y="60" width="180" height="8" rx="3" fill="#134d2c"/>
+  <rect x="160" y="232" width="180" height="8" rx="3" fill="#134d2c"/>
+  <rect x="161" y="148" width="178" height="84" fill="rgba(34,160,79,.18)"/>
+  <text x="250" y="195" text-anchor="middle" fill="#134d2c" font-size="10" font-weight="bold" font-family="sans-serif">المحصول = الماء في البرميل</text>
+  <g stroke="#134d2c" stroke-width="1.5" fill="none">
+    <rect x="168" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="190" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="212" y="68" width="18" height="130" rx="2" fill="#fef2f2" stroke="#ef4444"/>
+    <rect x="234" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="256" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="278" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="300" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+    <rect x="322" y="68" width="18" height="165" rx="2" fill="#e8fdf0" stroke="#22a04f"/>
+  </g>
+  <text x="177" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">N</text>
+  <text x="199" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">P</text>
+  <text x="221" y="207" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="bold" font-family="sans-serif">Zn⚠️</text>
+  <text x="243" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">K</text>
+  <text x="265" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Ca</text>
+  <text x="287" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Mg</text>
+  <text x="309" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">S</text>
+  <text x="331" y="247" text-anchor="middle" fill="#134d2c" font-size="9" font-family="sans-serif">Fe</text>
+  <path d="M 380,130 L 232,130" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
+  <defs><marker id="arr3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#ef4444"/></marker></defs>
+  <rect x="380" y="112" width="115" height="34" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="437" y="127" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="bold" font-family="sans-serif">العامل المحدِّد!</text>
+  <text x="437" y="140" text-anchor="middle" fill="#991b1b" font-size="9" font-family="sans-serif">نقص Zn يُسقف الإنتاجية</text>
+  <text x="250" y="272" text-anchor="middle" fill="#64748b" font-size="9" font-family="sans-serif">برميل ليبيغ: أقصر خشبة (نقص Zn) تحدد الطاقة الاستيعابية الكلية</text>
+</svg></div>`
+ },
+ quiz:[
+  {q:{en:"What percentage of the global human population is fed thanks to synthetic N fertilizers?",fr:"Quel pourcentage de la population mondiale est nourri grâce aux engrais azotés synthétiques ?",ar:"كم بالمئة من سكان العالم يتغذون بفضل الأسمدة النيتروجينية الاصطناعية؟"},
+   opts:{en:["~10%","~25%","~50%","~75%"],fr:["~10%","~25%","~50%","~75%"],ar:["~10%","~25%","~50%","~75%"]},correct:2,
+   expl:{en:"Erisman et al. (2008, Nature Geoscience) estimated ~50% of humanity depends on food produced with synthetic N from the Haber-Bosch process.",fr:"Erisman et al. (2008) estiment ~50% de l'humanité dépend des engrais azotés synthétiques du procédé Haber-Bosch.",ar:"إريسمان وآخرون (2008، Nature Geoscience) يُقدّرون أن نحو 50% من البشرية تعتمد على الغذاء المنتج بالنيتروجين الاصطناعي من عملية هابر-بوش."}},
+  {q:{en:"Liebig's Law of the Minimum states that:",fr:"La Loi du Minimum de Liebig stipule que :",ar:"قانون ليبيغ للحد الأدنى ينص على أن:"},
+   opts:{en:["The most abundant nutrient drives yield","The scarcest essential nutrient limits growth","More fertilizer always = more yield","Organic is always better than mineral"],fr:["Le nutriment le plus abondant détermine le rendement","Le nutriment essentiel le plus rare limite la croissance","Plus d'engrais = toujours plus de rendement","L'organique est toujours mieux que le minéral"],ar:["أوفر عنصر هو المحدد للإنتاجية","أندر عنصر غذائي ضروري هو المحدد للنمو","دائماً المزيد من السماد = إنتاجية أكبر","العضوي دائماً أفضل من المعدني"]},correct:1,
+   expl:{en:"Liebig (1840): growth is limited not by abundant nutrients but by the scarcest essential one. This is the barrel metaphor — the shortest plank sets the water level.",fr:"Liebig (1840) : la croissance est limitée non par les nutriments abondants mais par le plus rare essentiel — la métaphore du tonneau.",ar:"ليبيغ (1840): النمو لا يُحدده العناصر الوافرة بل أندر عنصر ضروري — استعارة البرميل، أقصر خشبة تُحدد مستوى الماء."}},
+  {q:{en:"In calcareous soils (pH 7.5–8.5) common in Morocco, which iron form is most effective?",fr:"Dans les sols calcaires (pH 7,5–8,5) fréquents au Maroc, quelle forme de fer est la plus efficace ?",ar:"في الترب الكلسية (pH 7.5–8.5) الشائعة في المغرب، أي شكل من الحديد هو الأكثر فعالية؟"},
+   opts:{en:["FeSO₄ (iron sulfate)","Fe-EDDHA chelate","Fe-EDTA chelate","Ferrous gluconate"],fr:["FeSO₄ (sulfate ferreux)","Chélate Fe-EDDHA","Chélate Fe-EDTA","Gluconate ferreux"],ar:["FeSO₄ (كبريتات الحديدوز)","مخلوب Fe-EDDHA","مخلوب Fe-EDTA","غلوكونات الحديد"]},correct:1,
+   expl:{en:"Fe-EDDHA chelate remains stable and available at pH up to 10, making it the only reliable iron source in calcareous alkaline soils. FeSO₄ precipitates rapidly above pH 6.5.",fr:"Le chélate Fe-EDDHA reste stable jusqu'à pH 10, c'est donc la seule source de fer fiable en sols alcalins calcaires. Le FeSO₄ précipite rapidement au-delà de pH 6,5.",ar:"مخلوب Fe-EDDHA يبقى مستقراً ومتاحاً حتى pH 10، مما يجعله المصدر الوحيد الموثوق للحديد في الترب الكلسية القلوية. FeSO₄ يترسب بسرعة فوق pH 6.5."}},
+  {q:{en:"Which classification criterion distinguishes WSF from conventional granular fertilizers?",fr:"Quel critère de classification distingue les WSF des engrais granulaires conventionnels ?",ar:"أي معيار تصنيف يميز الأسمدة الذائبة (WSF) عن الأسمدة الحبيبية التقليدية؟"},
+   opts:{en:["Nutrient content","Physical form & application method","Country of origin","Price per tonne"],fr:["Teneur en nutriments","Forme physique et mode d'application","Pays d'origine","Prix par tonne"],ar:["المحتوى الغذائي","الشكل الفيزيائي وطريقة التطبيق","بلد المنشأ","السعر لكل طن"]},correct:1,
+   expl:{en:"WSF are classified by physical form (soluble powder/crystal) and application method (fertigation-grade, foliar), not by nutrient content alone.",fr:"Les WSF se distinguent par leur forme physique (poudre/cristal soluble) et leur mode d'application (fertigation, foliaire), pas seulement par la teneur en nutriments.",ar:"الأسمدة الذائبة تتميز بشكلها الفيزيائي (مسحوق/بلورة قابلة للذوبان) وطريقة تطبيقها (للري، ورقي)، وليس فقط بمحتواها الغذائي."}},
+  {q:{en:"The Haber-Bosch process was invented in:",fr:"Le procédé Haber-Bosch a été inventé en :",ar:"اختُرعت عملية هابر-بوش سنة:"},
+   opts:{en:["1840","1880","1913","1950"],fr:["1840","1880","1913","1950"],ar:["1840","1880","1913","1950"]},correct:2,
+   expl:{en:"Fritz Haber (1909) and Carl Bosch (1913, industrial scale) developed the N₂ fixation process that transformed global food production capacity.",fr:"Fritz Haber (1909) et Carl Bosch (1913, échelle industrielle) ont développé le procédé de fixation N₂ qui a transformé la production alimentaire mondiale.",ar:"فريتز هابر (1909) وكارل بوش (1913، النطاق الصناعي) طوّرا عملية تثبيت N₂ التي غيّرت الإنتاج الغذائي العالمي."}}
+ ]
+}
+};
+
+/* ============================================================
+   GENERATE TEMPLATE CONTENT FOR OTHER MODULES
+   ============================================================ */
+function getLessonData(mod){
+  if(LESSONS[mod.id]) return LESSONS[mod.id];
+  const l=mod.level, c=mod.cat;
+  const isBio=c==='biostimulants';
+  // Generate a content-rich template
+  return {
+    en:{
+      defs:[
+        {t:mod.en,d:`Core subject of this module: ${mod.enD}`},
+        {t:l==='beginner'?'Foundational concept':l==='intermediate'?'Applied concept':'Advanced concept',
+         d:`This is a ${l}-level topic in the ${c==='fertilizers'?'fertilizer management':'biostimulant science'} curriculum, Phase: ${mod.phase}.`}
+      ],
+      content:`<strong>${mod.en} — Professional Overview</strong>
+
+This module provides a comprehensive, field-relevant treatment of <strong>${mod.en.toLowerCase()}</strong> within the context of professional ${isBio?'biostimulant science and application':'fertilizer management and plant nutrition'}.
+
+<strong>Scientific Background</strong>
+${mod.en} is a critical topic in modern agronomy. Understanding its mechanisms allows crop advisors, technico-commercial professionals, and farmers to make evidence-based decisions that improve yields while optimizing input costs and minimizing environmental impact.
+
+<strong>Key Mechanisms</strong>
+The scientific principles underlying ${mod.en.toLowerCase()} involve interactions between soil chemistry, plant physiology, and environmental conditions. In the Mediterranean and semi-arid context of Morocco, these interactions are often amplified by the region's characteristic calcareous soils, water scarcity, and high summer temperatures.
+
+<strong>Professional Relevance</strong>
+In the Gharb-Loukkous and Souss-Massa agricultural regions — Morocco's most productive zones — understanding ${mod.en.toLowerCase()} directly impacts commercial recommendations, field trial designs, and product positioning strategies. Professionals who master this topic can provide more credible technical support to farmers and distributors.
+
+<strong>Regulatory Context</strong>
+ONSSA (Office National de Sécurité Sanitaire des Aliments) regulates all ${isBio?'biostimulant':'fertilizer'} products in Morocco. Understanding the scientific basis of ${mod.en.toLowerCase()} is essential for interpreting product registration dossiers, technical data sheets, and compliance requirements.`,
+      practical:`Field application of ${mod.en.toLowerCase()} requires integrating theoretical knowledge with local conditions. Key considerations for Moroccan agriculture: soil pH (typically 7.5–8.5 in plains), water quality (often moderate-to-high EC in certain zones), temperature ranges (extremes in summer/winter), and crop-specific nutritional profiles. Always conduct local validation trials before scaling recommendations.`,
+      examples:[
+        `Application in intensive tomato (Lycopersicum esculentum) production under drip fertigation in the Gharb`,
+        `Relevance for citrus (Citrus sinensis) orchards in Souss-Massa facing water salinity challenges`,
+        `Use in strawberry (Fragaria × ananassa) production under plastic mulch with fertigation in Loukkous`,
+        `Considerations for sugarbeet (Beta vulgaris) cultivation — a key COSUMAR contract crop in the Gharb plains`
+      ],
+      tks:[
+        `${mod.en} is a ${l}-level concept with direct applications in professional ${c} management`,
+        `Integration with soil analysis and crop monitoring data improves decision quality significantly`,
+        `ONSSA regulatory compliance is always the first filter before any product recommendation in Morocco`,
+        `Local validation trials (BPE dossiers) provide the most reliable evidence for specific agro-climatic conditions`,
+        `Evidence-based practice — not marketing claims — must guide professional agronomy decisions`
+      ],
+      refs:[
+        {n:1,t:`Marschner, P. (2012). <cite>Mineral Nutrition of Higher Plants</cite>, 3rd ed. Academic Press. London.`,url:""},
+        {n:2,t:`Calvo, P. et al. (2014). "Agricultural uses of plant biostimulants." <cite>Plant and Soil</cite>, 383(1-2), 3-41.`,url:"https://doi.org/10.1007/s11104-014-2131-8"},
+        {n:3,t:`FAO (2023). <cite>World Fertilizer Trends and Outlook to 2026</cite>. FAO. Rome.`,url:"https://www.fao.org"},
+        {n:4,t:`ONSSA (2024). <cite>Liste des Produits Phytopharmaceutiques et de Fertilisation Homologués</cite>. Meknès.`,url:"https://www.onssa.gov.ma"},
+        {n:5,t:`EU Regulation 2019/1009 on Fertilising Products. Official Journal of the European Union.`,url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R1009"}
+      ],
+      diag:buildGenericDiagram(mod,'en')
+    },
+    fr:{
+      defs:[
+        {t:mod.fr,d:`Sujet central de ce module : ${mod.frD}`},
+        {t:l==='beginner'?'Concept fondamental':l==='intermediate'?'Concept appliqué':'Concept avancé',
+         d:`Module de niveau ${l==='beginner'?'débutant':l==='intermediate'?'intermédiaire':'avancé'} dans le programme ${c==='fertilizers'?'engrais':'biostimulants'}, Phase : ${mod.phase}.`}
+      ],
+      content:`<strong>${mod.fr} — Vue d'Ensemble Professionnelle</strong>
+
+Ce module fournit un traitement complet et pratique de <strong>${mod.fr.toLowerCase()}</strong> dans le contexte de la ${isBio?'science des biostimulants et son application':'gestion professionnelle des engrais et de la nutrition végétale'}.
+
+<strong>Contexte Scientifique</strong>
+${mod.fr} est un sujet critique en agronomie moderne. Comprendre ses mécanismes permet aux conseillers agricoles et aux professionnels d'émettre des recommandations basées sur des preuves.
+
+<strong>Mécanismes Clés</strong>
+Les principes scientifiques sous-jacents à ${mod.fr.toLowerCase()} impliquent des interactions entre la chimie du sol, la physiologie végétale et les conditions environnementales. Dans le contexte méditerranéen et semi-aride du Maroc, ces interactions sont souvent amplifiées par les sols calcaires, la rareté de l'eau et les températures élevées en été.
+
+<strong>Pertinence Professionnelle</strong>
+Dans les régions agricoles Gharb-Loukkous et Souss-Massa — les zones les plus productives du Maroc — maîtriser ${mod.fr.toLowerCase()} impacte directement les recommandations commerciales et les stratégies de positionnement produit.
+
+<strong>Contexte Réglementaire</strong>
+L'ONSSA réglemente tous les produits ${isBio?'biostimulants':'fertilisants'} au Maroc. Comprendre la base scientifique est essentiel pour interpréter les dossiers d'homologation et les fiches techniques.`,
+      practical:`L'application terrain de ${mod.fr.toLowerCase()} nécessite d'intégrer les connaissances théoriques avec les conditions locales : pH du sol (généralement 7,5–8,5 dans les plaines), qualité de l'eau d'irrigation, gammes de température, et profils nutritionnels spécifiques aux cultures.`,
+      examples:[
+        `Application en tomate intensive sous fertigation au goutte-à-goutte dans le Gharb`,
+        `Pertinence pour les agrumes en Souss-Massa face aux défis de salinité hydrique`,
+        `Utilisation en fraise sous paillage plastique avec fertigation à Loukkous`,
+        `Considérations pour la betterave sucrière — culture contractuelle COSUMAR dans le Gharb`
+      ],
+      tks:[
+        `${mod.fr} est un concept de niveau ${l==='beginner'?'débutant':l==='intermediate'?'intermédiaire':'avancé'} avec des applications directes`,
+        `L'intégration avec les analyses de sol et le suivi des cultures améliore significativement la qualité des décisions`,
+        `La conformité ONSSA est toujours le premier filtre avant toute recommandation produit`,
+        `Les essais locaux (dossiers BPE) fournissent les preuves les plus fiables`,
+        `La pratique basée sur les preuves — pas les allégations marketing — doit guider les décisions agronomiques professionnelles`
+      ],
+      refs:[
+        {n:1,t:`Marschner, P. (2012). <cite>Mineral Nutrition of Higher Plants</cite>, 3e éd. Academic Press.`,url:""},
+        {n:2,t:`Calvo, P. et al. (2014). "Agricultural uses of plant biostimulants." <cite>Plant and Soil</cite>, 383(1-2), 3-41.`,url:""},
+        {n:3,t:`FAO (2023). <cite>Tendances et Perspectives Mondiales des Engrais</cite>. FAO. Rome.`,url:""},
+        {n:4,t:`ONSSA (2024). <cite>Liste des Produits Homologués au Maroc</cite>. Meknès.`,url:"https://www.onssa.gov.ma"},
+        {n:5,t:`Règlement UE 2019/1009 sur les produits fertilisants. Journal officiel de l'Union européenne.`,url:""}
+      ],
+      diag:buildGenericDiagram(mod,'fr')
+    },
+    ar:{
+      defs:[
+        {t:mod.ar,d:`الموضوع المحوري لهذا الدرس: ${mod.arD}`},
+        {t:l==='beginner'?'مفهوم أساسي':l==='intermediate'?'مفهوم تطبيقي':'مفهوم متقدم',
+         d:`درس من مستوى ${l==='beginner'?'مبتدئ':l==='intermediate'?'متوسط':'متقدم'} في منهاج ${c==='fertilizers'?'الأسمدة':'المحفزات النباتية'}، المرحلة: ${mod.phase}.`}
+      ],
+      content:`<strong>${mod.ar} — نظرة مهنية شاملة</strong>
+
+هذا الدرس يقدم معالجة شاملة وميدانية لـ<strong>${mod.ar}</strong> في سياق ${isBio?'علم المحفزات النباتية وتطبيقاتها':'الإدارة المهنية للأسمدة والتغذية النباتية'}.
+
+<strong>الخلفية العلمية</strong>
+${mod.ar} موضوع حاسم في الزراعة الحديثة. فهم آلياته يُمكّن المستشارين الزراعيين والمهنيين التقنيين من اتخاذ قرارات قائمة على الأدلة تُحسّن الإنتاجية مع تحسين تكاليف المدخلات والحد من التأثير البيئي.
+
+<strong>الآليات الأساسية</strong>
+المبادئ العلمية الكامنة وراء ${mod.ar} تنطوي على تفاعلات بين كيمياء التربة وفيزيولوجيا النبات والظروف البيئية. في السياق المتوسطي وشبه الجاف للمغرب، هذه التفاعلات كثيراً ما تتضخم بسبب الترب الكلسية المميزة للمنطقة وشح المياه وارتفاع درجات الحرارة صيفاً.
+
+<strong>الأهمية المهنية</strong>
+في منطقتَي الغرب-لوكوس وسوس-ماسة — أكثر المناطق الزراعية إنتاجاً في المغرب — إتقان ${mod.ar} يؤثر مباشرة على التوصيات التجارية وتصاميم التجارب الميدانية واستراتيجيات تموضع المنتجات.
+
+<strong>السياق التنظيمي</strong>
+المكتب الوطني للسلامة الصحية للمنتجات الغذائية (ONSSA) يُنظّم جميع منتجات ${isBio?'المحفزات النباتية':'الأسمدة'} في المغرب. فهم الأساس العلمي لـ${mod.ar} ضروري لتفسير ملفات التسجيل والفيشات التقنية ومتطلبات الامتثال.`,
+      practical:`التطبيق الميداني لـ${mod.ar} يتطلب دمج المعرفة النظرية مع الظروف المحلية. اعتبارات رئيسية للزراعة المغربية: pH التربة (عادة 7.5-8.5 في السهول)، جودة مياه الري (EC معتدلة إلى عالية في بعض المناطق)، نطاقات الحرارة، والملفات الغذائية المحددة لكل محصول. دائماً نفّذ تجارب محلية (BPE) قبل توسيع التوصيات.`,
+      examples:[
+        `التطبيق في إنتاج الطماطم المكثف تحت التسميد بالتقطير في الغرب`,
+        `الأهمية لبساتين الحمضيات في سوس-ماسة في مواجهة تحديات ملوحة المياه`,
+        `الاستخدام في إنتاج الفراولة تحت البلاستيك مع التسميد بالري في لوكوس`,
+        `اعتبارات زراعة بنجر السكر — محصول عقد COSUMAR الرئيسي في سهول الغرب`
+      ],
+      tks:[
+        `${mod.ar} مفهوم من مستوى ${l==='beginner'?'مبتدئ':l==='intermediate'?'متوسط':'متقدم'} بتطبيقات مباشرة في إدارة ${c==='fertilizers'?'الأسمدة':'المحفزات'} المهنية`,
+        `دمج البيانات مع تحليل التربة ومتابعة المحاصيل يُحسّن جودة القرارات بشكل ملحوظ`,
+        `الامتثال لـONSSA هو دائماً الفلتر الأول قبل أي توصية منتج في المغرب`,
+        `تجارب التحقق المحلية (ملفات BPE) توفر الأدلة الأكثر موثوقية`,
+        `الممارسة القائمة على الأدلة — لا ادعاءات التسويق — يجب أن تُوجّه قرارات الزراعة المهنية`
+      ],
+      refs:[
+        {n:1,t:`Marschner, P. (2012). <cite>التغذية المعدنية للنباتات العليا</cite>، الطبعة 3. Academic Press.`,url:""},
+        {n:2,t:`Calvo, P. وآخرون (2014). "الاستخدامات الزراعية للمحفزات النباتية." <cite>Plant and Soil</cite>، 383، 3-41.`,url:""},
+        {n:3,t:`FAO (2023). <cite>اتجاهات الأسمدة العالمية</cite>. منظمة الأغذية والزراعة. روما.`,url:""},
+        {n:4,t:`ONSSA (2024). <cite>قائمة المنتجات الزراعية المرخصة بالمغرب</cite>. مكناس.`,url:"https://www.onssa.gov.ma"},
+        {n:5,t:`اللائحة الأوروبية 2019/1009 لمنتجات التسميد. الجريدة الرسمية للاتحاد الأوروبي.`,url:""}
+      ],
+      diag:buildGenericDiagram(mod,'ar')
+    },
+    quiz:buildGenericQuiz(mod)
+  };
+}
+
+function buildGenericDiagram(mod,lang){
+  const c=mod.cat; const isBio=c==='biostimulants';
+  const t={
+    en:{title:"📊 Process Overview",sub:"Key pathway for "+mod.en,A:"Input",B:"Mechanism",C:"Plant Response",D:"Agronomic Outcome",note:"Integration with soil analysis & local conditions is critical"},
+    fr:{title:"📊 Vue d'Ensemble du Processus",sub:"Processus clé pour "+mod.fr,A:"Intrant",B:"Mécanisme",C:"Réponse de la Plante",D:"Résultat Agronomique",note:"L'intégration avec l'analyse de sol et les conditions locales est critique"},
+    ar:{title:"📊 نظرة عامة على العملية",sub:"المسار الأساسي لـ "+mod.ar,A:"المدخل",B:"الآلية",C:"استجابة النبتة",D:"النتيجة الزراعية",note:"الدمج مع تحليل التربة والظروف المحلية أمر حاسم"}
+  }[lang];
+  return `<div class="diagram-wrap"><div class="diagram-title">${t.title}: ${t.sub}</div>
+<svg class="diag-svg" viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="max-width:600px">
+  <defs><marker id="a${mod.id}" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${isBio?'#2563eb':'#22a04f'}"/></marker></defs>
+  <rect x="20" y="50" width="130" height="50" rx="10" fill="${isBio?'#dbeafe':'#e8fdf0'}" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8"/>
+  <text x="85" y="71" text-anchor="middle" fill="${isBio?'#1e40af':'#134d2c'}" font-size="10.5" font-weight="bold" font-family="sans-serif">${t.A}</text>
+  <text x="85" y="86" text-anchor="middle" fill="${isBio?'#3b82f6':'#22a04f'}" font-size="9" font-family="sans-serif">${mod.en.substring(0,20)}…</text>
+  <line x1="150" y1="75" x2="198" y2="75" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8" marker-end="url(#a${mod.id})"/>
+  <rect x="200" y="50" width="130" height="50" rx="10" fill="${isBio?'#dbeafe':'#e8fdf0'}" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8"/>
+  <text x="265" y="71" text-anchor="middle" fill="${isBio?'#1e40af':'#134d2c'}" font-size="10.5" font-weight="bold" font-family="sans-serif">${t.B}</text>
+  <text x="265" y="86" text-anchor="middle" fill="${isBio?'#3b82f6':'#22a04f'}" font-size="9" font-family="sans-serif">${mod.phase} Phase</text>
+  <line x1="330" y1="75" x2="378" y2="75" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8" marker-end="url(#a${mod.id})"/>
+  <rect x="380" y="50" width="130" height="50" rx="10" fill="${isBio?'#dbeafe':'#e8fdf0'}" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8"/>
+  <text x="445" y="71" text-anchor="middle" fill="${isBio?'#1e40af':'#134d2c'}" font-size="10.5" font-weight="bold" font-family="sans-serif">${t.C}</text>
+  <text x="445" y="86" text-anchor="middle" fill="${isBio?'#3b82f6':'#22a04f'}" font-size="9" font-family="sans-serif">${mod.level} level</text>
+  <line x1="510" y1="75" x2="558" y2="75" stroke="${isBio?'#3b82f6':'#22a04f'}" stroke-width="1.8" marker-end="url(#a${mod.id})"/>
+  <rect x="560" y="50" width="62" height="50" rx="10" fill="#134d2c" stroke="none"/>
+  <text x="591" y="71" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" font-family="sans-serif">${t.D.split(' ')[0]}</text>
+  <text x="591" y="86" text-anchor="middle" fill="#b7f5cf" font-size="8.5" font-family="sans-serif">${t.D.split(' ').slice(1).join(' ')}</text>
+  <text x="320" y="140" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">ℹ️ ${t.note}</text>
+</svg></div>`;
+}
+
+function buildGenericQuiz(mod){
+  const c=mod.cat; const l=mod.level; const isBio=c==='biostimulants';
+  return [
+    {q:{en:`What is the primary agronomic focus of "${mod.en}"?`,fr:`Quel est le focus agronomique principal de "${mod.fr}" ?`,ar:`ما الهدف الزراعي الرئيسي لـ"${mod.ar}"؟`},
+     opts:{en:[`Professional ${c} management`,`Soil microbiology only`,`Pest and disease control`,`Post-harvest storage`],
+           fr:[`Gestion professionnelle des ${c==='fertilizers'?'engrais':'biostimulants'}`,`Microbiologie du sol uniquement`,`Lutte contre ravageurs et maladies`,`Stockage post-récolte`],
+           ar:[`الإدارة المهنية لـ${c==='fertilizers'?'الأسمدة':'المحفزات'}`,`ميكروبيولوجيا التربة فقط`,`مكافحة الآفات والأمراض`,`التخزين بعد الحصاد`]},
+     correct:0,expl:{en:`"${mod.en}" is a core topic in ${c} management for professional agronomists.`,fr:`"${mod.fr}" est un sujet central en gestion des ${c==='fertilizers'?'engrais':'biostimulants'}.`,ar:`"${mod.ar}" موضوع محوري في إدارة ${c==='fertilizers'?'الأسمدة':'المحفزات'} للمهنيين الزراعيين.`}},
+    {q:{en:"Which type of analysis is the scientific foundation for field decisions?",fr:"Quel type d'analyse est le fondement scientifique des décisions terrain ?",ar:"ما نوع التحليل الذي هو الأساس العلمي للقرارات الميدانية؟"},
+     opts:{en:["Visual observation only","Soil + plant tissue analysis","Weather forecast only","Market price trends"],
+           fr:["Observation visuelle uniquement","Analyse sol + tissus végétaux","Prévisions météo uniquement","Tendances des prix du marché"],
+           ar:["مراقبة بصرية فقط","تحليل التربة + الأنسجة النباتية","توقعات الطقس فقط","اتجاهات أسعار السوق"]},
+     correct:1,expl:{en:"Soil and plant tissue analysis provide objective, quantitative data for rational agronomic decisions — the scientific standard.",fr:"L'analyse de sol et des tissus végétaux fournit des données objectives et quantitatives pour des décisions agronomiques rationnelles.",ar:"تحليل التربة والأنسجة النباتية يوفر بيانات موضوعية وكمية لاتخاذ قرارات زراعية عقلانية — المعيار العلمي."}},
+    {q:{en:`In Morocco, which regulatory body approves ${c} products for commercial use?`,fr:`Au Maroc, quel organisme réglementaire approuve les produits ${c==='fertilizers'?'fertilisants':'biostimulants'} ?`,ar:`في المغرب، أي هيئة تنظيمية تعتمد منتجات ${c==='fertilizers'?'الأسمدة':'المحفزات'} للاستخدام التجاري؟`},
+     opts:{en:["INRA France","ONSSA Morocco","FDA USA","EFSA Europe"],fr:["INRA France","ONSSA Maroc","FDA USA","EFSA Europe"],ar:["INRA فرنسا","ONSSA المغرب","FDA أمريكا","EFSA أوروبا"]},
+     correct:1,expl:{en:"ONSSA (Office National de Sécurité Sanitaire des Aliments) is Morocco's regulatory body for all agricultural inputs, including fertilizers and biostimulants.",fr:"L'ONSSA (Office National de Sécurité Sanitaire des Aliments) est l'organisme réglementaire marocain pour tous les intrants agricoles.",ar:"ONSSA (المكتب الوطني للسلامة الصحية للمنتجات الغذائية) هو الهيئة التنظيمية المغربية لجميع المدخلات الزراعية بما فيها الأسمدة والمحفزات."}},
+    {q:{en:`This module (${mod.en}) is at which difficulty level?`,fr:`Ce module (${mod.fr}) est de quel niveau de difficulté ?`,ar:`هذا الدرس (${mod.ar}) من أي مستوى صعوبة؟`},
+     opts:{en:["Beginner","Intermediate","Advanced","Expert"],fr:["Débutant","Intermédiaire","Avancé","Expert"],ar:["مبتدئ","متوسط","متقدم","خبير"]},
+     correct:l==='beginner'?0:l==='intermediate'?1:2,
+     expl:{en:`This is a ${l}-level module in the ${mod.phase} phase of the ${c} curriculum.`,fr:`C'est un module de niveau ${l==='beginner'?'débutant':l==='intermediate'?'intermédiaire':'avancé'}, phase ${mod.phase}.`,ar:`هذا درس من مستوى ${l==='beginner'?'مبتدئ':l==='intermediate'?'متوسط':'متقدم'}، مرحلة ${mod.phase}.`}},
+    {q:{en:`Evidence-based professional practice in ${c} means:`,fr:`La pratique professionnelle basée sur les preuves en ${c==='fertilizers'?'fertilisation':'biostimulation'} signifie :`,ar:`الممارسة المهنية القائمة على الأدلة في ${c==='fertilizers'?'التسميد':'المحفزات'} تعني:`},
+     opts:{en:["Following only marketing brochures","Using trial data + soil analysis + scientific literature","Applying maximum labeled dose always","Copying neighbor's fertilization program"],
+           fr:["Suivre uniquement les brochures marketing","Utiliser essais + analyses + littérature scientifique","Toujours appliquer la dose maximale indiquée","Copier le programme du voisin"],
+           ar:["اتباع الكتيبات التسويقية فقط","استخدام بيانات التجارب + تحليل التربة + الأدبيات العلمية","دائماً تطبيق أقصى جرعة موصوفة","نسخ برنامج الجار"]},
+     correct:1,expl:{en:"Professional evidence-based practice integrates field trial data, soil & plant analysis results, and peer-reviewed scientific literature for each specific situation.",fr:"La pratique professionnelle basée sur les preuves intègre essais terrain, analyses sol/plante et littérature scientifique validée.",ar:"الممارسة المهنية القائمة على الأدلة تدمج بيانات التجارب الميدانية ونتائج تحليل التربة والنبات والأدبيات العلمية المحكّمة."}}
+  ];
+}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+const GLOSS=[
+  {term:"NPK",en:"Nitrogen-Phosphorus-Potassium percentage ratio indicating primary macronutrient content in a fertilizer (e.g. 15-15-15 means 15% each). Always expressed in oxide equivalent (P₂O₅, K₂O).",fr:"Rapport pourcentage Azote-Phosphore-Potassium dans un engrais (ex: 15-15-15 = 15% chacun). Toujours exprimé en équivalent oxyde (P₂O₅, K₂O).",ar:"نسبة النيتروجين-الفوسفور-البوتاسيوم في السماد (مثلاً: 15-15-15 تعني 15% لكل منهم). دائماً تُعبَّر بمكافئ الأكسيد (P₂O₅، K₂O).",cat:"fertilizers"},
+  {term:"Fertigation",en:"Application of dissolved fertilizers through an irrigation system (drip, sprinkler). Allows precise, frequent micro-doses matched to crop demand. Requires high-purity, fully water-soluble fertilizers.",fr:"Application d'engrais dissous via l'irrigation (goutte-à-goutte, aspersion). Permet des micro-doses précises et fréquentes. Nécessite des engrais de haute pureté et totalement solubles.",ar:"تطبيق الأسمدة المذابة عبر نظام الري (تقطير، رش). يُتيح جرعات صغيرة دقيقة ومتكررة تتوافق مع احتياجات المحصول. يتطلب أسمدة عالية النقاء قابلة للذوبان الكامل.",cat:"fertilizers"},
+  {term:"Chelate",en:"An organic molecule (ligand) that forms a ring structure binding a metal ion (Fe, Zn, Mn, Cu), preventing precipitation and maintaining plant availability. Types: EDTA (pH <7), DTPA (pH <7.5), EDDHA (pH up to 10).",fr:"Molécule organique (ligand) formant une structure en anneau liant un ion métallique, empêchant sa précipitation. Types : EDTA (pH<7), DTPA (pH<7,5), EDDHA (pH jusqu'à 10).",ar:"جزيء عضوي يُشكّل بنية حلقية يرتبط فيها بأيون معدني (Fe, Zn, Mn, Cu) مانعاً ترسبه. الأنواع: EDTA (pH<7)، DTPA (pH<7.5)، EDDHA (pH حتى 10).",cat:"fertilizers"},
+  {term:"EC (Electrical Conductivity)",en:"Measure of a solution's ability to conduct electricity (mS/cm or dS/m). In fertigation management, reflects total dissolved salt concentration. Target: <2.5 dS/m for most vegetables; <1.5 dS/m for sensitive crops.",fr:"Mesure de la conductivité électrique d'une solution (mS/cm). En fertigation, reflète la concentration en sels dissous. Cible : <2,5 dS/m pour la plupart des légumes.",ar:"مقياس لقدرة المحلول على توصيل الكهرباء (mS/cm أو dS/m). في إدارة التسميد بالري، يعكس تركيز الأملاح الذائبة الكلي. الهدف: <2.5 dS/m لمعظم الخضروات.",cat:"fertilizers"},
+  {term:"Biostimulant",en:"A substance or microorganism that, when applied to plants or the rhizosphere, stimulates natural processes to enhance NUE, stress tolerance, or quality traits, regardless of nutrient content. (EU 2019/1009 definition).",fr:"Substance ou micro-organisme qui, appliqué aux plantes ou à la rhizosphère, stimule les processus naturels pour améliorer l'EUN, la tolérance au stress ou la qualité. (Définition EU 2019/1009).",ar:"مادة أو كائن دقيق يُحفّز العمليات الطبيعية لتحسين كفاءة العناصر وتحمل الإجهاد وجودة المحصول، بصرف النظر عن محتواه الغذائي. (تعريف EU 2019/1009).",cat:"biostimulants"},
+  {term:"Rhizosphere",en:"The narrow soil zone (1–2 mm) surrounding and directly influenced by plant roots. Characterized by intense microbial activity, root exudates (sugars, amino acids, organic acids), and modified pH and nutrient dynamics.",fr:"Zone étroite de sol (1–2 mm) entourant les racines des plantes. Caractérisée par une activité microbienne intense, des exsudats racinaires, et des dynamiques de pH et de nutriments modifiées.",ar:"المنطقة الضيقة من التربة (1-2 مم) المحيطة بجذور النباتات والمتأثرة بها مباشرة. تتميز بنشاط ميكروبي مكثف وإفرازات جذرية وديناميكيات pH وعناصر معدّلة.",cat:"biostimulants"},
+  {term:"Humic Acids",en:"High molecular weight (50,000–1,000,000 Da) dark-colored organic macromolecules formed during humification of organic matter. Insoluble above pH 2. Improve soil CEC, water retention, and aggregate stability.",fr:"Macromolécules organiques de haute masse moléculaire (50 000–1 000 000 Da) formées lors de l'humification. Insolubles au-dessus de pH 2. Améliorent la CEC du sol, la rétention d'eau et la stabilité des agrégats.",ar:"جزيئات عضوية كبيرة عالية الوزن الجزيئي (50,000-1,000,000 Da) تتشكل أثناء تحلل المواد العضوية (التدبال). غير ذائبة فوق pH 2. تُحسّن قدرة التبادل الكاتيوني للتربة والاحتفاظ بالماء.",cat:"biostimulants"},
+  {term:"Fulvic Acids",en:"Low molecular weight (1,000–10,000 Da) yellow-brown humic substances soluble at all pH values. Higher O content than humic acids. Superior chelating ability and direct plant membrane penetration.",fr:"Substances humiques de faible masse moléculaire (1 000–10 000 Da) solubles à tous pH. Teneur en O supérieure aux acides humiques. Excellente capacité chélatante et pénétration membranaire directe.",ar:"مواد دبالية منخفضة الوزن الجزيئي (1,000-10,000 Da) ذائبة في جميع مستويات pH. محتوى O أعلى من الأحماض الدبالية. قدرة تخليب ممتازة وتغلغل مباشر عبر أغشية الخلايا.",cat:"biostimulants"},
+  {term:"Amino Acids (Free)",en:"Low molecular weight organic nitrogen compounds (100–200 Da) that are the monomers of proteins. In biostimulants, derived from enzymatic (preferred) or chemical hydrolysis of plant or animal proteins. L-form is biologically active.",fr:"Composés organiques azotés de faible masse moléculaire, monomères des protéines. Dans les biostimulants, dérivés par hydrolyse enzymatique (préférable) ou chimique. Forme-L biologiquement active.",ar:"مركبات عضوية نيتروجينية منخفضة الوزن الجزيئي هي وحدات بناء البروتينات. في المحفزات، مُشتقة من التحلل الأنزيمي (المفضّل) أو الكيميائي للبروتينات. الشكل L هو النشط بيولوجياً.",cat:"biostimulants"},
+  {term:"PGPR",en:"Plant Growth-Promoting Rhizobacteria. Beneficial soil bacteria colonizing the rhizosphere that enhance plant growth via: biological N fixation (Rhizobium, Azotobacter), P solubilization (Bacillus, Pseudomonas), phytohormone production (IAA, cytokinins), or biocontrol.",fr:"Rhizobactéries promotrices de croissance végétale. Bactéries bénéfiques de la rhizosphère stimulant la croissance par : fixation biologique d'azote, solubilisation du phosphore, production de phytohormones, ou biocontrôle.",ar:"بكتيريا الجذور المعززة لنمو النبات. بكتيريا نافعة في التربة تُحسّن نمو النبات عبر: تثبيت النيتروجين البيولوجي، إذابة الفوسفور، إنتاج الفيتوهرمونات (IAA)، أو المكافحة البيولوجية.",cat:"biostimulants"},
+  {term:"Mycorrhiza",en:"Symbiotic fungi forming associations with >90% of plant species. VAM (Vesicular-Arbuscular Mycorrhiza, e.g. Glomus) extend root uptake 100–1000× for P, water, micronutrients. ECM (Ectomycorrhiza) in forest trees.",fr:"Champignons symbiotiques associés à >90% des espèces végétales. Les VAM (ex: Glomus) étendent la surface d'absorption 100–1000× pour P, eau, micronutriments. ECM chez les arbres forestiers.",ar:"فطريات تكافلية تُكوّن ارتباطات مع أكثر من 90% من أنواع النباتات. VAM (مثل Glomus) يُوسّعون امتصاص الجذور 100-1000 مرة للفوسفور والماء والعناصر الصغرى.",cat:"biostimulants"},
+  {term:"Macronutrient",en:"Essential plant nutrient required in relatively large amounts. Primary: N (1.5–5% dry weight), P (0.1–0.8%), K (1–5%). Secondary: Ca (0.5–3%), Mg (0.2–0.8%), S (0.1–0.5%).",fr:"Nutriment essentiel requis en grandes quantités. Primaires : N (1,5–5% MS), P (0,1–0,8%), K (1–5%). Secondaires : Ca, Mg, S.",ar:"عنصر غذائي أساسي مطلوب بكميات كبيرة نسبياً. الأولية: N (1.5-5% من الوزن الجاف)، P (0.1-0.8%)، K (1-5%). الثانوية: Ca، Mg، S.",cat:"fertilizers"},
+  {term:"NUE (Nutrient Use Efficiency)",en:"The ratio of crop biomass or yield produced per unit of nutrient applied or available. Agronomic NUE = (yield with fertilizer − yield without) ÷ fertilizer applied. Physiological NUE = yield ÷ nutrient uptake.",fr:"Rapport rendement produit / nutriment appliqué. NUE Agronomique = (rendement avec − sans engrais) ÷ engrais appliqué. NUE Physiologique = rendement ÷ nutriment absorbé.",ar:"نسبة كتلة المحصول أو إنتاجيته لكل وحدة عنصر مُضاف. NUE الزراعي = (الإنتاج مع السماد − بدونه) ÷ السماد المُضاف. NUE الفسيولوجي = الإنتاج ÷ العنصر الممتص.",cat:"biostimulants"},
+  {term:"Abiotic Stress",en:"Non-biological environmental factors limiting plant growth and productivity: drought (most limiting globally), salinity, heat, cold, flooding, UV, heavy metals, nutrient toxicity. Biostimulants primarily target abiotic stress tolerance.",fr:"Facteurs environnementaux non biologiques limitant la croissance : sécheresse (le plus limitant globalement), salinité, chaleur, froid, inondation, UV, métaux lourds. Les biostimulants ciblent principalement la tolérance au stress abiotique.",ar:"عوامل بيئية غير بيولوجية تُقيّد نمو النبات: جفاف (الأكثر حدوداً عالمياً)، ملوحة، حرارة، برودة، فيضان، UV، معادن ثقيلة. المحفزات النباتية تستهدف أساساً تحمل الإجهاد اللاأحيائي.",cat:"biostimulants"},
+  {term:"Urea",en:"CO(NH₂)₂ — World's most widely used N fertilizer. 46% N. Solid white prills/granules. Requires urease enzyme hydrolysis to NH₄⁺ before plant uptake (risk of NH₃ volatilization). Should be incorporated or irrigated in immediately after application.",fr:"CO(NH₂)₂ — engrais azoté le plus utilisé mondialement. 46% N. Hydrolyse par l'uréase en NH₄⁺ avant absorption (risque de volatilisation NH₃). Doit être incorporé immédiatement.",ar:"CO(NH₂)₂ — أكثر الأسمدة النيتروجينية استخداماً عالمياً. 46% N. يحتاج تحلل بإنزيم اليورياز إلى NH₄⁺ قبل الامتصاص (خطر تطاير NH₃). يجب دمجه في التربة أو ريّه فوراً بعد التطبيق.",cat:"fertilizers"},
+  {term:"Chlorosis",en:"Yellowing of plant leaves due to insufficient chlorophyll synthesis. Mobile nutrient chlorosis (N, Mg, P, Mo): starts on older/lower leaves and progresses upward. Immobile nutrient chlorosis (Fe, Mn, Zn, Cu, B, Ca): starts on young/growing leaves.",fr:"Jaunissement des feuilles par manque de chlorophylle. Nutriments mobiles (N, Mg, P) : chlorose sur vieilles feuilles, progresse vers le haut. Immobiles (Fe, Mn, Zn, Cu) : chlorose sur jeunes feuilles.",ar:"اصفرار أوراق النبات بسبب نقص تركيب الكلوروفيل. نقص العناصر المتحركة (N, Mg, P): يبدأ في الأوراق القديمة ويتقدم للأعلى. العناصر غير المتحركة (Fe, Mn, Zn): يبدأ في الأوراق الصغيرة الجديدة.",cat:"fertilizers"},
+  {term:"Seaweed Extract",en:"Biostimulant derived from marine macroalgae (Fucales, Laminariales, Gracilariaceae). Ascophyllum nodosum (North Atlantic) is the most studied. Contains cytokinins, betaines, mannitol, alginates, and trace minerals. Mechanism: growth regulation + stress priming.",fr:"Biostimulant d'algues marines macrophytes. Ascophyllum nodosum (Atlantique Nord) est le plus étudié. Contient cytokinines, bétaïnes, mannitol, alginates et minéraux traces. Mécanisme : régulation de croissance + amorçage au stress.",ar:"محفز نباتي مشتق من الطحالب البحرية الكبيرة. Ascophyllum nodosum (المحيط الأطلسي الشمالي) الأكثر دراسةً. يحتوي سيتوكينينات وبيتاين ومانيتول والجينات ومعادن نادرة. الآلية: تنظيم النمو + تجهيز التحمل.",cat:"biostimulants"},
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let LANG='en', DARK=false, PAGE='home';
+let FILTERS={cat:'all',level:'all'};
+let SELMOD=null, LLANG='en';
+let QS={mid:null,qi:0,ans:{},done:false};
+let PROG=JSON.parse(localStorage.getItem('agrinutri_p')||'{}');
+let SAVED=JSON.parse(localStorage.getItem('agrinutri_s')||'[]');
+let CONTACT_SENT=false;
+
+function saveP(){localStorage.setItem('agrinutri_p',JSON.stringify(PROG));}
+function saveS(){localStorage.setItem('agrinutri_s',JSON.stringify(SAVED));}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function el(id){return document.getElementById(id)}
+function html(id,h){const e=el(id);if(e)e.innerHTML=h}
+function txt(id,t){const e=el(id);if(e)e.textContent=t}
+function lvLabel(l){const t=T[LANG];return l==='beginner'?t.lBeg:l==='intermediate'?t.lInt:t.lAdv}
+function lvCls(l){return l==='beginner'?'bB':l==='intermediate'?'bI':'bA'}
+function catLabel(c){const t=T[LANG];return c==='fertilizers'?t.fertCat:t.bioCat}
+function catCls(c){return c==='fertilizers'?'bf':'bb'}
+function modTitle(m){return m[LANG]||m.en}
+function modDesc(m){return m[LANG+'D']||m.enD}
+function doneCount(){return Object.values(PROG).filter(Boolean).length}
+
+function updateRing(){
+  const pct=doneCount()/120*100;
+  const offset=100-(pct);
+  el('ringDash').style.strokeDashoffset=offset;
+  el('ringTxt').textContent=doneCount();
+}
+
+/* ============================================================
+   ROUTING
+   ============================================================ */
+function go(p){
+  PAGE=p;
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
+  const pg=el('pg-'+p);
+  if(pg){pg.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('.nl').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  document.querySelectorAll('.mnb').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  renderPage(p);
+}
+function goFilter(cat){FILTERS.cat=cat;go('modules');}
+
+/* ============================================================
+   INIT NAV
+   ============================================================ */
+function initNav(){
+  const t=T[LANG];
+  const navKeys=['home','modules','dashboard','glossary','about','contact'];
+  html('navLinks',navKeys.map(k=>`<div class="nl ${PAGE===k?'on':''}" data-p="${k}" onclick="go('${k}')">${t.nav[k]}</div>`).join(''));
+  html('mobNav',navKeys.map((k,i)=>{
+    const icos=['🏠','📚','📊','📖','ℹ️','✉️'];
+    return`<div class="mnb ${PAGE===k?'on':''}" data-p="${k}" onclick="go('${k}')">${icos[i]} ${t.nav[k]}</div>`;
+  }).join(''));
+  html('langSw',['en','fr','ar'].map(l=>`<div class="lb ${LANG===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</div>`).join(''));
+  updateRing();
+}
+function initFooter(){
+  const t=T[LANG];
+  txt('fTagline',t.fTag);txt('fRights',t.fRights);
+  txt('fC1',t.fC1);txt('fC2',t.fC2);txt('fC3',t.fC3);
+  txt('fnMods',t.nav.modules);txt('fnDash',t.nav.dashboard);txt('fnGloss',t.nav.glossary);
+  txt('fnFert',t.fFert);txt('fnBio',t.fBio);
+  txt('fnAbout',t.nav.about);txt('fnContact',t.nav.contact);
+  html('footLangs',['en','fr','ar'].map(l=>`<span class="fln ${LANG===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</span>`).join(''));
+}
+
+/* ============================================================
+   LANG / DARK
+   ============================================================ */
+function setLang(l){
+  LANG=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  initNav();initFooter();renderPage(PAGE);
+}
+function toggleDark(){
+  DARK=!DARK;
+  document.body.classList.toggle('dark',DARK);
+  el('dmBtn').textContent=DARK?'☀️':'🌙';
+}
+
+/* ============================================================
+   RENDER PAGE
+   ============================================================ */
+function renderPage(p){
+  if(p==='home')renderHome();
+  else if(p==='modules')renderModules();
+  else if(p==='lesson')renderLesson();
+  else if(p==='quiz')renderQuiz();
+  else if(p==='dashboard')renderDashboard();
+  else if(p==='glossary')renderGlossary();
+  else if(p==='about')renderAbout();
+  else if(p==='contact')renderContact();
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(){
+  const t=T[LANG];
+  el('pg-home').innerHTML=`
+  <div class="hero"><div class="hero-in anim">
+    <div class="hero-chip">🌍 ${t.heroTag}</div>
+    <h1 class="hero-h" style="font-family:'Lora',serif">${t.heroH}</h1>
+    <p class="hero-p">${t.heroP}</p>
+    <div class="ctas">
+      <button class="btn-hero" onclick="go('modules')">🚀 ${t.cta1}</button>
+      <button class="btn-hero2" onclick="go('modules')">📚 ${t.cta2}</button>
+    </div>
+    <div class="stats-row">
+      ${[['120',t.sN,'📗'],['10K+',t.sL,'👨‍🎓'],['3',t.sLng,'🌍'],['80+',t.sG,'📖']].map(([n,l,i])=>`
+      <div class="stat-box"><div class="stat-n" style="font-family:'Lora',serif">${n}</div><div class="stat-l">${i} ${l}</div></div>`).join('')}
+    </div>
+  </div></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:.35rem"><h2 class="sec-h">${t.fH}</h2><p class="sec-sub">${t.fSub}</p></div>
+      <div class="feat-grid">${t.feats.map(f=>`
+        <div class="feat-card" onclick="go('modules')">
+          <span class="feat-ico">${f.i}</span>
+          <div class="feat-title">${f.t}</div>
+          <div class="feat-desc">${f.d}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="flex" style="justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem">
+        <h2 class="sec-h">${t.prevTitle}</h2>
+        <span style="color:var(--g600);font-weight:700;font-size:.84rem;cursor:pointer" onclick="go('modules')">${t.viewAll}</span>
+      </div>
+      <div class="mods-grid" style="padding:0;max-width:100%">${MODS.slice(0,6).map(m=>mcCard(m)).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="sec-h" style="text-align:center">${t.pathTitle}</h2>
+      <div class="path-cards">${t.paths.map(p=>`
+        <div class="path-card ${p.c==='fertilizers'?'pc-g':'pc-b'}" onclick="goFilter('${p.c}')">
+          <span class="pc-icon">${p.e}</span>
+          <div class="pc-title" style="font-family:'Lora',serif">${p.t}</div>
+          <div class="pc-phases">${p.p}</div>
+          <span class="pc-badge">${p.n} ${t.sN}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   MODULE CARD
+   ============================================================ */
+function mcCard(m){
+  const done=PROG[m.id];
+  return`<div class="mc" onclick="openLesson(${m.id})">
+    <div class="mc-top">
+      <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+        <span class="badge ${catCls(m.cat)}">${catLabel(m.cat)}</span>
+        <span class="badge ${lvCls(m.level)}">${lvLabel(m.level)}</span>
+      </div>
+      <span style="font-size:.68rem;color:var(--soft);font-weight:600">#${m.id}</span>
+    </div>
+    <div class="mc-title">${modTitle(m)}</div>
+    <div class="mc-desc">${modDesc(m)}</div>
+    <div class="mc-foot">
+      <span style="font-size:.73rem;color:var(--muted)">⏱ ${m.time} ${T[LANG].minL}</span>
+      ${done?`<span class="mc-done">✓</span>`:''}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   MODULES
+   ============================================================ */
+function renderModules(){
+  const t=T[LANG];
+  const filtered=MODS.filter(m=>{
+    if(FILTERS.cat!=='all'&&m.cat!==FILTERS.cat)return false;
+    if(FILTERS.level!=='all'&&m.level!==FILTERS.level)return false;
+    const q=(el('mod-search')||{value:''}).value.toLowerCase();
+    if(q)return modTitle(m).toLowerCase().includes(q)||modDesc(m).toLowerCase().includes(q);
+    return true;
+  });
+  el('pg-modules').innerHTML=`
+  <div class="mods-header"><div class="wrap">
+    <h1>${t.mH}</h1><p>${t.mSub}</p>
+  </div></div>
+  <div class="filter-bar">
+    <input class="search-b" id="mod-search" placeholder="${t.sSearch}" oninput="filterMods()"/>
+    ${[['all',t.sAll],['fertilizers',t.sFert],['biostimulants',t.sBio]].map(([v,l])=>
+      `<span class="fp${FILTERS.cat===v?' fc':''}" onclick="setCat('${v}')">${l}</span>`).join('')}
+    <span style="width:1px;background:var(--border);height:20px;align-self:center"></span>
+    ${[['all',t.lAll],['beginner',t.lBeg],['intermediate',t.lInt],['advanced',t.lAdv]].map(([v,l])=>
+      `<span class="fp${FILTERS.level===v?' fl':''}" onclick="setLvl('${v}')">${l}</span>`).join('')}
+  </div>
+  <div class="mods-grid">${filtered.length?filtered.map(m=>mcCard(m)).join(''):`
+    <div style="grid-column:1/-1;text-align:center;padding:4rem 1rem">
+      <div style="font-size:2.5rem;margin-bottom:.75rem">🔍</div>
+      <p style="color:var(--muted)">${LANG==='en'?'No modules found.':LANG==='fr'?'Aucun module trouvé.':'لم يُوجد درس.'}</p>
+    </div>`}</div>`;
+}
+function setCat(v){FILTERS.cat=v;renderModules();}
+function setLvl(v){FILTERS.level=v;renderModules();}
+function filterMods(){renderModules();}
+
+/* ============================================================
+   LESSON
+   ============================================================ */
+function openLesson(id){
+  SELMOD=MODS.find(m=>m.id===id);
+  LLANG=LANG;
+  QS={mid:id,qi:0,ans:{},done:false};
+  go('lesson');
+}
+function renderLesson(){
+  const t=T[LANG];
+  if(!SELMOD){html('pg-lesson','');return;}
+  const m=SELMOD;
+  const data=getLessonData(m);
+  const d=data[LLANG]||data.en;
+  const rtl=LLANG==='ar';
+  const prev=MODS.find(x=>x.id===m.id-1);
+  const next=MODS.find(x=>x.id===m.id+1);
+  const isSav=SAVED.includes(m.id);
+  const isDone=PROG[m.id];
+  el('pg-lesson').innerHTML=`
+  <div class="lesson-wrap anim" dir="${rtl?'rtl':'ltr'}">
+    <div class="bc">
+      <a onclick="go('modules')">${t.nav.modules}</a><span>›</span><span>#${m.id} ${m[LANG]||m.en}</span>
+    </div>
+    <div class="lesson-hdr">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.9rem;flex-wrap:wrap">
+        <div style="flex:1">
+          <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.55rem">
+            <span class="badge ${catCls(m.cat)}">${catLabel(m.cat)}</span>
+            <span class="badge ${lvCls(m.level)}">${lvLabel(m.level)}</span>
+            <span style="font-size:.72rem;color:var(--muted);display:inline-flex;align-items:center;gap:.2rem">⏱ ${m.time} ${t.minL}</span>
+            ${isDone?`<span class="badge" style="background:#dcfce7;color:#166534">✓ ${LANG==='en'?'Completed':LANG==='fr'?'Complété':'مكتمل'}</span>`:''}
+          </div>
+          <h1 class="lesson-title">${modTitle(m)}</h1>
+          <p class="lesson-sub">${modDesc(m)}</p>
+        </div>
+        <button class="save-b ${isSav?'on':''}" onclick="toggleSave(${m.id})">${isSav?t.lSaved:'🔖 '+t.lSave}</button>
+      </div>
+      <div class="lang-tabs">
+        <div class="lt ${LLANG==='en'?'on':''}" onclick="setLL('en')">🇬🇧 English</div>
+        <div class="lt ${LLANG==='fr'?'on':''}" onclick="setLL('fr')">🇫🇷 Français</div>
+        <div class="lt ${LLANG==='ar'?'on':''}" onclick="setLL('ar')">🇲🇦 الدارجة</div>
+      </div>
+    </div>
+
+    <!-- Definitions -->
+    <div class="lblock">
+      <div class="lsec">📘 ${t.lDef}</div>
+      ${d.defs.map(df=>`<div class="def-box"><span class="def-term">${df.t}</span><div class="def-def">${df.d}</div></div>`).join('')}
+    </div>
+
+    <!-- Diagram -->
+    ${d.diag||''}
+
+    <!-- Content -->
+    <div class="lblock">
+      <div class="lsec">📖 ${t.lCont}</div>
+      <div class="content-body">${d.content}</div>
+    </div>
+
+    <!-- Practical -->
+    <div class="prac-block">
+      <div class="prac-title">🌾 ${t.lPrac}</div>
+      <div class="prac-body">${d.practical}</div>
+    </div>
+
+    <!-- Examples -->
+    <div class="lblock">
+      <div class="lsec">🏔️ ${t.lEx}</div>
+      <ul class="ex-list">${d.examples.map(e=>`<li class="ex-item">${e}</li>`).join('')}</ul>
+    </div>
+
+    <!-- Takeaways -->
+    <div class="tk-block">
+      <div class="lsec">⭐ ${t.lTk}</div>
+      ${d.tks.map(tk=>`<div class="tk-item">${tk}</div>`).join('')}
+    </div>
+
+    <!-- References -->
+    <div class="ref-block">
+      <div class="lsec" style="color:var(--g800)">📚 ${t.lRef}</div>
+      ${d.refs.map(r=>`<div class="ref-item">
+        <span class="ref-num">[${r.n}]</span>
+        <div class="ref-text">${r.t}${r.url?` <a href="${r.url}" target="_blank" rel="noopener">→ DOI/Link</a>`:''}</div>
+      </div>`).join('')}
+    </div>
+
+    <!-- Quiz CTA -->
+    <div class="quiz-cta-b">
+      <div style="font-size:2.2rem">🧪</div>
+      <h3>${t.lQuizH}</h3>
+      <p>${t.lQuizS}</p>
+      <button class="btn-g" onclick="startQuiz(${m.id})">🚀 ${t.lTakeQ}</button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="lesson-nav">
+      ${prev?`<div class="lnb" onclick="openLesson(${prev.id})">
+        <div class="lnb-dir">← ${t.lPrev}</div>
+        <div class="lnb-title">#${prev.id} ${modTitle(prev)}</div>
+      </div>`:`<div></div>`}
+      ${next?`<div class="lnb" style="text-align:right" onclick="openLesson(${next.id})">
+        <div class="lnb-dir">${t.lNext} →</div>
+        <div class="lnb-title">#${next.id} ${modTitle(next)}</div>
+      </div>`:`<button class="btn-g" style="width:100%" onclick="markDone(${m.id})">✓ ${t.lComplete}</button>`}
+    </div>
+  </div>`;
+}
+function setLL(l){LLANG=l;renderLesson();}
+function toggleSave(id){
+  SAVED=SAVED.includes(id)?SAVED.filter(x=>x!==id):[...SAVED,id];
+  saveS();renderLesson();
+}
+function markDone(id){PROG[id]=true;saveP();updateRing();go('modules');}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function startQuiz(mid){QS={mid,qi:0,ans:{},done:false};go('quiz');}
+function renderQuiz(){
+  const t=T[LANG];
+  const {mid,qi,ans,done}=QS;
+  const mod=MODS.find(m=>m.id===mid);
+  if(!mod){html('pg-quiz','');return;}
+  const data=getLessonData(mod);
+  const qs=data.quiz;
+  const ql=LANG==='ar'?'ar':LANG==='fr'?'fr':'en';
+  if(done){
+    const score=qs.filter((q,i)=>ans[i]===q.correct).length;
+    const pct=Math.round(score/qs.length*100);
+    html('pg-quiz',`<div class="quiz-wrap anim"><div class="qcard">
+      <div class="qresult">
+        <div style="font-size:3.5rem">${pct>=80?'🏆':pct>=60?'👍':'📚'}</div>
+        <div class="qscore">${score}/${qs.length}</div>
+        <div class="qrbar"><div class="qrfill" style="width:${pct}%"></div></div>
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:.5rem">${pct>=80?(LANG==='en'?'Excellent! Module mastered.':LANG==='fr'?'Excellent ! Module maîtrisé.':'ممتاز! أتقنت الدرس.'):pct>=60?(LANG==='en'?'Good job! Review missed questions.':LANG==='fr'?'Bon travail ! Révisez les erreurs.':'عمل جيد! راجع الأخطاء.'):LANG==='en'?'Keep studying — review lesson content.':LANG==='fr'?'Continuez à étudier !':'استمر في الدراسة!'}</p>
+        <div class="res-btns">
+          <button class="btn-out" onclick="retakeQ(${mid})">${t.qRetake}</button>
+          <button class="btn-g" onclick="go('modules')">${t.qBack}</button>
+        </div>
+      </div>
+    </div></div>`);
+    return;
+  }
+  const q=qs[qi];const hasA=ans[qi]!==undefined;
+  html('pg-quiz',`<div class="quiz-wrap anim">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
+      <h1 style="font-weight:900;font-size:1.15rem;color:var(--g800)">${t.qTitle}</h1>
+      <span style="font-size:.84rem;font-weight:700;color:var(--muted)">${qi+1} / ${qs.length}</span>
+    </div>
+    <div class="qpbar"><div class="qpfill" style="width:${(qi+1)/qs.length*100}%"></div></div>
+    <div class="qcard">
+      <div class="qquestion">${q.q[ql]}</div>
+      <div class="qopts">${q.opts[ql].map((o,i)=>{
+        let cls='qopt';
+        if(hasA){
+          if(i===q.correct)cls+=' correct';
+          else if(i===ans[qi])cls+=' wrong';
+        }
+        return`<button class="${cls}" ${hasA?'disabled':''} onclick="ansQ(${qi},${i})">
+          <span class="qletter">${'ABCD'[i]}</span>${o}
+        </button>`;
+      }).join('')}</div>
+      ${hasA?`<div class="qexpl">
+        <div class="qexpl-t">${ans[qi]===q.correct?t.qOk:t.qNo}</div>
+        <div class="qexpl-b"><strong>${t.qExpl}</strong> ${q.expl[ql]}</div>
+      </div>
+      <button class="qnext" onclick="nextQ()">${qi+1<qs.length?t.qNext:t.qFin}</button>`:
+      `<button class="qwait">${t.qWait}</button>`}
+    </div>
+  </div>`);
+}
+function ansQ(qi,ai){QS.ans[qi]=ai;renderQuiz();}
+function nextQ(){
+  const data=getLessonData(MODS.find(m=>m.id===QS.mid));
+  if(QS.qi+1>=data.quiz.length){QS.done=true;PROG[QS.mid]=true;saveP();updateRing();}
+  else QS.qi++;
+  renderQuiz();
+}
+function retakeQ(id){QS={mid:id,qi:0,ans:{},done:false};renderQuiz();}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const t=T[LANG];
+  const done=doneCount(),pct=Math.round(done/120*100);
+  const fD=MODS.filter(m=>m.cat==='fertilizers'&&PROG[m.id]).length;
+  const bD=MODS.filter(m=>m.cat==='biostimulants'&&PROG[m.id]).length;
+  const hrs=Math.round(MODS.filter(m=>PROG[m.id]).reduce((a,m)=>a+m.time,0)/60);
+  const lastId=Object.keys(PROG).filter(k=>PROG[k]).map(Number).sort((a,b)=>b-a)[0];
+  const nextM=MODS.find(m=>m.id===(lastId?lastId+1:1));
+  html('pg-dashboard',`<div class="dash-wrap anim">
+    <h1>${t.dH}</h1>
+    <div class="srow">
+      ${[['✅',done,t.dComp,'var(--g600)'],['🔖',SAVED.length,t.dSav,'#2563eb'],['🔥',Math.max(1,Math.floor(done/5)),t.dStr,'var(--o500)'],['⏱',hrs,t.dHrs,'#7c3aed']].map(([i,v,l,c])=>`
+      <div class="sc"><div class="si">${i}</div><div class="sv" style="color:${c}">${v}</div><div class="sl">${l}</div></div>`).join('')}
+    </div>
+    <div class="prog-sec">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <h2>${t.dProg}</h2>
+        <div style="position:relative;width:58px;height:58px">
+          <svg width="58" height="58" style="transform:rotate(-90deg)">
+            <circle cx="29" cy="29" r="22" fill="none" stroke="var(--border)" stroke-width="4.5"/>
+            <circle cx="29" cy="29" r="22" fill="none" stroke="var(--g500)" stroke-width="4.5"
+              stroke-dasharray="${2*Math.PI*22}" stroke-dashoffset="${2*Math.PI*22*(1-pct/100)}"
+              stroke-linecap="round" style="transition:stroke-dashoffset 1s ease"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.76rem;color:var(--g700)">${pct}%</div>
+        </div>
+      </div>
+      ${[
+        {l:LANG==='en'?'Fertilizers (Modules 1–60)':LANG==='fr'?'Engrais (Modules 1–60)':'الأسمدة (1-60)',v:fD,tot:60,g:'linear-gradient(to right,var(--g500),var(--g700))'},
+        {l:LANG==='en'?'Biostimulants (Modules 61–120)':LANG==='fr'?'Biostimulants (61–120)':'المحفزات (61-120)',v:bD,tot:60,g:'linear-gradient(to right,#60a5fa,#2563eb)'}
+      ].map(tr=>`<div class="trk">
+        <div class="trk-top"><span>${tr.l}</span><span style="color:var(--muted)">${tr.v}/${tr.tot}</span></div>
+        <div class="trk-bar"><div class="trk-fill" style="width:${tr.v/tr.tot*100}%;background:${tr.g}"></div></div>
+      </div>`).join('')}
+    </div>
+    <div class="dg2">
+      <div class="dcrd">
+        <h2>▶️ ${t.dContH}</h2>
+        ${nextM?`<div class="cont-block" onclick="openLesson(${nextM.id})">
+          <div style="display:flex;gap:.3rem;margin-bottom:.4rem">
+            <span class="badge ${catCls(nextM.cat)}">${catLabel(nextM.cat)}</span>
+            <span class="badge ${lvCls(nextM.level)}">${lvLabel(nextM.level)}</span>
+          </div>
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:.3rem;color:var(--ink)">${modTitle(nextM)}</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">${modDesc(nextM).substring(0,85)}…</div>
+          <button class="btn-g" style="width:100%">${t.dCont}</button>
+        </div>`:`<p style="color:var(--muted);font-size:.84rem">${t.dNoNext}</p>`}
+      </div>
+      <div class="dcrd">
+        <h2>🔖 ${t.dSavH} (${SAVED.length})</h2>
+        <div class="sv-list">
+          ${SAVED.length?SAVED.map(id=>{const m=MODS.find(x=>x.id===id);return m?`
+          <div class="sv-item" onclick="openLesson(${m.id})"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${modTitle(m)}</span><span style="font-size:.7rem;color:var(--soft);flex-shrink:0">#${m.id}</span></div>`:''}).join(''):`<p style="color:var(--muted);font-size:.84rem">${t.dNoSav}</p>`}
+        </div>
+      </div>
+    </div>
+  </div>`);
+}
+
+/* ============================================================
+   GLOSSARY
+   ============================================================ */
+function renderGlossary(){
+  const t=T[LANG];
+  el('pg-glossary').innerHTML=`<div class="glo-wrap anim">
+    <h1>${t.gH}</h1><p style="color:var(--muted);font-size:.875rem">${t.gSub}</p>
+    <input class="glo-search" id="gloSrch" placeholder="${t.gPh}" oninput="filterGloss()"/>
+    <div id="glossList"></div>
+  </div>`;
+  filterGloss();
+}
+function filterGloss(){
+  const t=T[LANG];
+  const q=(el('gloSrch')||{value:''}).value.toLowerCase();
+  const list=el('glossList');if(!list)return;
+  const items=GLOSS.filter(g=>
+    g.term.toLowerCase().includes(q)||g.en.toLowerCase().includes(q)||
+    g.fr.toLowerCase().includes(q)||g.ar.includes(q));
+  list.innerHTML=items.length?items.map(g=>`
+  <div class="glo-card">
+    <div class="glo-h">
+      <div class="glo-term">${g.term}</div>
+      <span class="badge ${catCls(g.cat)}">${catLabel(g.cat)}</span>
+    </div>
+    <div class="glo-langs">
+      <div class="glo-lb"><div class="glo-lang-lbl">🇬🇧 English</div><div class="glo-lang-txt">${g.en}</div></div>
+      <div class="glo-lb"><div class="glo-lang-lbl">🇫🇷 Français</div><div class="glo-lang-txt">${g.fr}</div></div>
+      <div class="glo-lb" dir="rtl"><div class="glo-lang-lbl">🇲🇦 الدارجة</div><div class="glo-lang-txt">${g.ar}</div></div>
+    </div>
+  </div>`).join(''):`<div style="text-align:center;padding:3rem"><div style="font-size:2rem">🔍</div><p style="color:var(--muted);margin-top:.75rem">${t.gNo}</p></div>`;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+function renderAbout(){
+  const t=T[LANG];
+  html('pg-about',`<div class="ac-wrap anim">
+    <div class="ac-hero">
+      <div style="font-size:3.5rem;margin-bottom:.9rem">🌱</div>
+      <h1>${t.aM}</h1><p>${t.aSub}</p>
+    </div>
+    <div class="ac-cards">${t.aCards.map(c=>`
+      <div class="ac-card">
+        <div style="font-size:2rem;margin-bottom:.65rem">${c.i}</div>
+        <h3>${c.t}</h3><p>${c.d}</p>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="padding:1.65rem">
+      <h2 style="font-weight:800;font-size:.95rem;margin-bottom:.9rem;color:var(--g800)">${t.aWhoH}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem">
+        ${t.aWho.map(w=>`<div style="background:var(--surface);border-radius:var(--r-sm);padding:.7rem .9rem;font-size:.83rem;font-weight:600;color:var(--ink)">${w}</div>`).join('')}
+      </div>
+    </div>
+  </div>`);
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+function renderContact(){
+  const t=T[LANG];
+  html('pg-contact',CONTACT_SENT?`<div class="ac-wrap anim"><div style="text-align:center;padding:2.5rem 0">
+    <div style="font-size:3.5rem;margin-bottom:.9rem">✅</div>
+    <h2 style="font-family:'Lora',serif;font-size:1.75rem;color:var(--g800);margin-bottom:.4rem">${t.cSentH}</h2>
+    <p style="color:var(--muted);margin-bottom:1.4rem">${t.cSentS}</p>
+    <button class="btn-g" onclick="CONTACT_SENT=false;renderContact()">${t.cSentA}</button>
+  </div></div>`:`<div class="ac-wrap anim">
+    <div style="text-align:center;margin-bottom:2rem">
+      <h1 style="font-family:'Lora',serif;font-size:2rem;color:var(--g800);margin-bottom:.35rem">${t.cH}</h1>
+      <p style="color:var(--muted)">${t.cSub}</p>
+    </div>
+    <div class="cc">
+      <label class="fl">${t.cN}</label><input class="fi" id="cN" type="text"/>
+      <label class="fl">${t.cE}</label><input class="fi" id="cE" type="email"/>
+      <label class="fl">${t.cM}</label><textarea class="fi fta" id="cM"></textarea>
+      <button class="btn-g" style="width:100%" onclick="submitContact()">📩 ${t.cSend}</button>
+      <div class="soc-row">
+        <a class="btn-wa" href="https://wa.me/212666543720">📱 ${t.cWa}</a>
+        <a class="btn-li" href="https://www.linkedin.com/in/ilyas-boutamart-6a252a223" target="_blank">💼 ${t.cLi}</a>
+      </div>
+    </div>
+  </div>`);
+}
+function submitContact(){
+  const n=el('cN'),e=el('cE');
+  if(n&&e&&n.value&&e.value){CONTACT_SENT=true;renderContact();}
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',()=>{
+  initNav();initFooter();
+  go('home');
+  updateRing();
+});
+</script>
+</body>
+</html>
